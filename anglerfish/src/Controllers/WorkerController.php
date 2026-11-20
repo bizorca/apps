@@ -292,6 +292,29 @@ final class WorkerController
     }
 
     /**
+     * POST /api/worker/jobs/{id}/pages  { lease_token, reset, pages[] }
+     *
+     * A big book's page text in one result POST trips nginx's body limit (413).
+     * The worker streams pages here in chunks first, the first with reset=true,
+     * then sends the result with pages_streamed in place of pages.
+     */
+    public function pages(string $id): void
+    {
+        $body  = Api::body();
+        $jobId = (int) $id;
+        $job   = Job::verifyLease($jobId, (string) ($body['lease_token'] ?? ''));
+        if (!$job) {
+            Api::fail(409, 'Lease not held. It probably expired and was reclaimed.');
+        }
+        if (!in_array($job['type'], ['ingest', 'import_existing'], true)) {
+            Api::fail(400, 'Only ingest jobs stream pages.');
+        }
+        $n = Book::insertPages((int) $job['subject_id'], $body['pages'] ?? [],
+                               !empty($body['reset']));
+        Api::json(['ok' => true, 'inserted' => $n]);
+    }
+
+    /**
      * POST /api/worker/jobs/{id}/result
      * { lease_token, status: done|failed, error?, cost_usd?, data?, api_calls?[] }
      */

@@ -132,6 +132,7 @@ $router->api('/api/worker/cover',                     [WorkerController::class, 
 $router->api('/api/worker/content',                   [WorkerController::class, 'content']);
 $router->api('/api/worker/lease',                    [WorkerController::class, 'lease']);
 $router->api('/api/worker/jobs/{id}/heartbeat',      [WorkerController::class, 'heartbeat']);
+$router->api('/api/worker/jobs/{id}/pages',          [WorkerController::class, 'pages']);
 $router->api('/api/worker/jobs/{id}/result',         [WorkerController::class, 'result']);
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $route);

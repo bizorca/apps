@@ -101,37 +101,17 @@ final class Book
      */
     public static function applyIngest(int $bookId, array $data): array
     {
-        $pdo = Database::pdo();
-
-        // Idempotent: a re-run replaces this book's pages rather than duplicating.
-        Database::run('DELETE FROM af_pages WHERE book_id = ?', [$bookId]);
-
-        $st = $pdo->prepare(
-            'INSERT INTO af_pages (book_id, pdf_page, printed_page, text, char_count, ocr, ocr_confidence)
-             VALUES (?, ?, ?, ?, ?, ?, ?)'
-        );
-
-        $pdo->beginTransaction();
-        $n = $ocrPages = 0;
-        try {
-            foreach ($data['pages'] ?? [] as $p) {
-                $text = (string) ($p['text'] ?? '');
-                $st->execute([
-                    $bookId,
-                    (int) ($p['pdf_page'] ?? 0),
-                    isset($p['printed_page']) ? (int) $p['printed_page'] : null,
-                    $text,
-                    mb_strlen($text),
-                    (int) (bool) ($p['ocr'] ?? false),
-                    isset($p['ocr_confidence']) ? (float) $p['ocr_confidence'] : null,
-                ]);
-                $n++;
-                $ocrPages += (int) (bool) ($p['ocr'] ?? false);
+        if (isset($data['pages_streamed'])) {
+            // Pages already arrived in chunks through /api/worker/jobs/{id}/pages.
+            $n = (int) Database::value('SELECT COUNT(*) FROM af_pages WHERE book_id = ?', [$bookId]);
+            $ocrPages = (int) Database::value('SELECT COUNT(*) FROM af_pages WHERE book_id = ? AND ocr = 1', [$bookId]);
+            if ($n !== (int) $data['pages_streamed']) {
+                throw new \RuntimeException("Expected {$data['pages_streamed']} streamed pages, found $n.");
             }
-            $pdo->commit();
-        } catch (\Throwable $e) {
-            $pdo->rollBack();
-            throw $e;
+        } else {
+            // Idempotent: a re-run replaces this book's pages rather than duplicating.
+            $n = self::insertPages($bookId, $data['pages'] ?? [], true);
+            $ocrPages = count(array_filter($data['pages'] ?? [], fn($p) => !empty($p['ocr'])));
         }
 
         // Derived fields normally overwrite rather than COALESCE, or a
@@ -171,6 +151,43 @@ final class Book
         );
 
         return ['pages' => $n, 'ocr_pages' => $ocrPages];
+    }
+
+    /** Insert page rows in one transaction; $reset first clears the book's pages. */
+    public static function insertPages(int $bookId, array $pages, bool $reset): int
+    {
+        $pdo = Database::pdo();
+        if ($reset) {
+            Database::run('DELETE FROM af_pages WHERE book_id = ?', [$bookId]);
+        }
+
+        $st = $pdo->prepare(
+            'INSERT INTO af_pages (book_id, pdf_page, printed_page, text, char_count, ocr, ocr_confidence)
+             VALUES (?, ?, ?, ?, ?, ?, ?)'
+        );
+
+        $pdo->beginTransaction();
+        $n = 0;
+        try {
+            foreach ($pages as $p) {
+                $text = (string) ($p['text'] ?? '');
+                $st->execute([
+                    $bookId,
+                    (int) ($p['pdf_page'] ?? 0),
+                    isset($p['printed_page']) ? (int) $p['printed_page'] : null,
+                    $text,
+                    mb_strlen($text),
+                    (int) (bool) ($p['ocr'] ?? false),
+                    isset($p['ocr_confidence']) ? (float) $p['ocr_confidence'] : null,
+                ]);
+                $n++;
+            }
+            $pdo->commit();
+        } catch (\Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+        return $n;
     }
 
     /**
