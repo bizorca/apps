@@ -154,8 +154,22 @@ require AS_ROOT . '/templates/header.php';
             <a href="<?= url('/tarot-history.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Tarot history</a>
         </div>
     </div>
+    <div class="bg-white border border-gray-200 rounded-xl p-6 mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+            <h3 class="font-bold text-gray-900">I Ching &amp; Sacred Geometry</h3>
+            <p class="text-sm text-gray-500">Cast a hexagram or breathe with a geometry drawing. No birth details needed.</p>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1">
+            <a href="<?= url('/iching.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Cast a hexagram &rarr;</a>
+            <a href="<?= url('/iching-history.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">I Ching history</a>
+            <a href="<?= url('/geometry.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Sacred geometry</a>
+        </div>
+    </div>
     <div class="mt-6">
         <?php require AS_ROOT . '/templates/western-dashboard-card.php'; ?>
+    </div>
+    <div class="mt-6">
+        <?php require AS_ROOT . '/templates/numbers-dashboard-card.php'; ?>
     </div>
     <?php else: ?>
 
@@ -305,6 +319,9 @@ require AS_ROOT . '/templates/header.php';
         <!-- Western Birth Chart & Forecast Card -->
         <?php require AS_ROOT . '/templates/western-dashboard-card.php'; ?>
 
+        <!-- Numerology and Cardology: today -->
+        <?php require AS_ROOT . '/templates/numbers-dashboard-card.php'; ?>
+
         <!-- Star Seed Card -->
         <?php
         $starseedStmt = $db->prepare("SELECT * FROM as_starseed_results WHERE user_id = ? ORDER BY created_at DESC LIMIT 1");
@@ -373,6 +390,24 @@ require AS_ROOT . '/templates/header.php';
                 <a href="<?= url('/tarot-history.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Tarot history</a>
             </div>
             <?php endif; ?>
+        </div>
+
+        <!-- I Ching and Sacred Geometry Card -->
+        <?php
+        $icStmt = $db->prepare("SELECT COUNT(*) AS n, MAX(created_at) AS last_at FROM as_iching_readings WHERE user_id = ?");
+        $icStmt->execute([$user['id']]);
+        $icStats = $icStmt->fetch();
+        ?>
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+            <h3 class="font-bold text-gray-900 mb-2">I Ching &amp; Sacred Geometry</h3>
+            <p class="text-sm text-gray-500 mb-3"><?= (int) $icStats['n'] > 0
+                ? (int) $icStats['n'] . ' saved cast' . ((int) $icStats['n'] === 1 ? '' : 's') . ', the latest on ' . h(date('M j', strtotime($icStats['last_at']))) . '.'
+                : 'Cast a hexagram, breathe with a geometry drawing, or see your chart as a mandala.' ?></p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1">
+                <a href="<?= url('/iching.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Cast a hexagram &rarr;</a>
+                <?php if ((int) $icStats['n'] > 0): ?><a href="<?= url('/iching-history.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">I Ching history</a><?php endif; ?>
+                <a href="<?= url('/geometry.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Sacred geometry</a>
+            </div>
         </div>
 
         <!-- Lucky Attributes -->

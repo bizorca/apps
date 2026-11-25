@@ -63,6 +63,26 @@ require AS_ROOT . '/templates/header.php';
                     <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/tarot.php') ?>" class="hover:text-brand-700">Tarot Readings</a></h3>
                     <p class="text-sm text-gray-600">Draw one, three, or five cards from the full 78-card Rider-Waite-Smith deck, with an optional question and reversed cards. Every card has its traditional meaning, upright and reversed, from A. E. Waite's 1910 guide. Drawing needs no account; a free account saves your readings and shows which cards, suits, and themes keep turning up.</p>
                 </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600 font-bold" style="font-family:Georgia,'Times New Roman',serif">11/2</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/numerology.php') ?>" class="hover:text-brand-700">Numerology</a></h3>
+                    <p class="text-sm text-gray-600">Pythagorean numerology from your birth date and full birth name: Life Path, Birthday, Expression, Soul Urge, Personality, and Maturity, with master numbers, karmic debts and lessons, your Hidden Passion, and the four Pinnacles and Challenges of your life. Every number shows its math. Today's Personal Year, Month, and Day too. No account needed; a free account saves profiles for you and the people you care about.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600" style="font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif">&#x2660;&#xFE0E;&#x2665;&#xFE0E;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/cardology.php') ?>" class="hover:text-brand-700">Cardology</a></h3>
+                    <p class="text-sm text-gray-600">Olney Richmond's 1893 system of playing-card astrology: your birth card, ruling and karma cards, your Life Spread, and this year's cards, with the seven 52-day periods of your year dated and the current one marked. Plus today's card and a reference page for every card in the deck. No account needed; a free account saves profiles and puts your current card on your dashboard.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600" style="font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif">&#x4DC0;&#xFE0E;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/iching.php') ?>" class="hover:text-brand-700">I Ching</a></h3>
+                    <p class="text-sm text-gray-600">Cast a hexagram with three coins or yarrow stalks and watch it build from the bottom line up. Every reading has its Judgment, Image, and changing lines, faithful to James Legge's 1882 translation, plus a clear note on which text to read first. Casting needs no account; a free account saves your casts and questions and shows which hexagrams keep returning.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600" style="font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif">&#x2721;&#xFE0E;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/geometry.php') ?>" class="hover:text-brand-700">Sacred Geometry</a></h3>
+                    <p class="text-sm text-gray-600">The five Platonic solids sized by your chart's elements, a compass-and-straightedge drawing meditation with a breath pacer, and a personal mandala drawn from your birth chart that you can download as SVG or PNG. Real history, with the modern ideas labeled as modern.</p>
+                </div>
             </div>
         </div>
 

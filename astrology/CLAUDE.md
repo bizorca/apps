@@ -171,7 +171,65 @@ a session. Signed-out "save" stashes the item in the session (`as_pending_tarot`
   `forecast-personal.php`, `my-charts.php`, `trends.php`, `checkin.php`,
   `chart-save.php`, `api/geocode.php`. Tables `as_charts`, `as_checkins`,
   `as_geo_cache` (migration 004). The old Claude-written forecasts stay as they were.
-- **Built but not yet wired to pages:** cardology (`includes/cardology*.php`,
+- **Engines with their own tests and docs:** cardology (`includes/cardology*.php`,
   art in `public/img/cards/`), numerology (`includes/numerology.php`), I Ching
   (`includes/iching.php`), sacred geometry (`public/js/geometry-*.js`,
-  `includes/geometry-content.php`). Each has a `bin/test-*.php` and a `docs/*.md`.
+  `includes/geometry-content.php`). Each has a `bin/test-*.php` and a `docs/*.md`;
+  their pages are described in the sections below.
+- **Readings menu:** `templates/nav-readings.php` (Tarot, Numerology, Cardology,
+  I Ching, Sacred Geometry), included by `header.php` like `nav-astrology.php`.
+  Template loop variables are prefixed (`$rdHref`, `$navHref`) because the
+  header runs inside pages and would overwrite their variables.
+
+## I Ching and sacred geometry pages (added 2026-11-25)
+
+Same rules as tarot: no account to cast or draw, the item lives in its URL,
+an account only to save. Page helpers: `includes/iching-pages.php` (URL codec,
+SVG line drawing, saving, `claimPendingIching()`, session key
+`as_pending_iching`) and `includes/geometry-pages.php` (mandala data, saved
+mandalas, `claimPendingMandala()`, session key `as_pending_mandala`).
+
+- **I Ching:** `iching.php` (form is a GET; `?cast=1` casts with `as_ic_cast`
+  and 303s to the reading with `&new=1`, which plays the toss animation once
+  and is then removed from the address bar), `iching-reading.php?v=789667&m=coins&q=`
+  (or `?id=` for a saved cast, owner only; POST saves), `iching-hexagrams.php`,
+  `iching-hexagram.php?n=`, `iching-history.php` (patterns and the question
+  journal). Today's hexagram uses `as_ic_daily` in America/Chicago. Table
+  `as_iching_readings`.
+- **Sacred geometry:** `geometry.php` (overview, "My mandalas"),
+  `geometry-meditation.php?f=`, `mandala.php?<chart.php params>` (SVG/PNG
+  download in the browser; POST saves the birth details and a label, never the
+  image), and the "Your chart in sacred geometry" section on `chart.php`.
+  Table `as_mandalas` (columns match `as_charts`). The mandala's aspect web
+  shows only aspects within 4° (6° with the Sun or Moon), at most the 12 tightest.
+  Both tables are migration 006.
+
+## Numerology and cardology pages (added 2026-11-25)
+
+Same rules: no account to work out a profile, the profile lives in its URL
+(`?d=YYYY-MM-DD`, plus `n` and `y` for numerology), an account only to save.
+Shared helpers in `includes/profiles.php` (date and zone parsing, saved-profile
+CRUD for both tables, cap 50 each, first save is primary and labeled "Me").
+"Today" uses `?tz=`: the forms fill it from the browser, and a profile link
+without it reloads once with the browser's zone (`as_pf_tz_script()`); without
+JavaScript it is UTC. Save forms carry `tz` too, so the flash survives the redirect.
+
+- **Numerology:** `includes/numerology-pages.php` (`as_nu_params`, `as_nu_url`,
+  "33/6" formatting, `claimPendingNumerology()`, session key
+  `as_pending_numerology`). Pages `numerology.php` (Universal Day, recomputed
+  in the browser's date; the form; My profiles with rename, primary, delete),
+  `numerology-profile.php` (core numbers with a "Show the math" toggle, karmic
+  debt, lessons, hidden passion, pinnacles and challenges, today's Personal
+  Year, Month, and Day; POST saves). Table `as_nu_profiles`.
+- **Cardology:** `includes/cardology-pages.php` (`as_cd_img()` lays the rank and
+  suit over the 18 painted cards, which have none in their art;
+  `claimPendingCardology()`, session key `as_pending_cardology`). Pages
+  `cardology.php` (today's calendar card, the form, My profiles),
+  `cardology-profile.php` (birth, ruling, karma, Life Spread, this year's cards,
+  the seven periods with the current one open, the daily cards; cusp, Joker,
+  fixed-card, and February 29 notes), `cardology-cards.php`,
+  `cardology-card.php?id=`. Table `as_cd_profiles`.
+- **Dashboard:** `templates/numbers-dashboard-card.php` shows the primary
+  profiles' Personal Day and current period card in `as_members.timezone`.
+- Both landing pages offer to prefill from the primary saved birth chart
+  (`as_charts`). Both tables are migration 005.

@@ -341,6 +341,22 @@ require AS_ROOT . '/templates/header.php';
         <?php endforeach; ?>
     </section>
 
+    <!-- Sacred geometry (public/js/geometry-solids.js, mounted below) -->
+    <section class="mb-10 no-print" aria-labelledby="geo-h">
+        <h2 id="geo-h" class="text-xl font-bold text-gray-900 mb-1">Your chart in sacred geometry</h2>
+        <p class="text-sm text-gray-500 mb-4">Plato matched four of the five regular solids to the elements. Here each one is sized by how many of your placements fall in its element. Tap a solid to read about it.</p>
+        <div class="bg-white rounded-2xl border border-gray-200 p-4 sm:p-6">
+            <div id="chart-solids"></div>
+            <div class="mt-6 pt-5 border-t border-gray-100 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div class="flex-1">
+                    <h3 class="font-semibold text-gray-900">Your personal mandala</h3>
+                    <p class="text-sm text-gray-600">A modern design drawn from this chart: petals for the signs, jewels for the planets, lines for the closest aspects. Download it or color it in.</p>
+                </div>
+                <a href="<?= h(url('/mandala.php') . '?' . $query) ?>" class="text-center bg-brand-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-brand-700 transition">See my mandala</a>
+            </div>
+        </div>
+    </section>
+
     <div class="no-print text-center bg-white rounded-2xl border border-gray-200 p-6">
         <h2 class="text-lg font-bold text-gray-900">What is the sky doing to this chart now?</h2>
         <p class="text-sm text-gray-600 mt-1 mb-4">Your personal forecast reads today's planets against this chart: the day's tone, the Moon's house, and the transits that matter most.</p>
@@ -359,6 +375,12 @@ require AS_ROOT . '/templates/header.php';
         });
     } catch (e) {}
 })();
+</script>
+
+<?php require_once AS_ROOT . '/includes/geometry-content.php'; ?>
+<script src="<?= h(url('/js/geometry-solids.js')) ?>"></script>
+<script>
+SacredSolids.mount(document.getElementById('chart-solids'), {elements: <?= json_encode($chart['elements']) ?>, solids: <?= json_encode(as_geo_solids(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>, theme: 'light'});
 </script>
 
 <?php require AS_ROOT . '/templates/footer.php'; ?>

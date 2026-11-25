@@ -24,16 +24,16 @@ foreach ($astroLinks as $al) {
 ?>
 <?php if ($astroMobile): ?>
                     <p class="text-xs uppercase tracking-wider text-gray-400 pt-2">Western astrology</p>
-                    <?php foreach ($astroLinks as [$href, $label, $pages]): ?>
-                    <a href="<?= url($href) ?>" class="block py-1 pl-3 <?= in_array($currentPage, $pages, true) ? 'text-brand-600 font-medium' : 'text-gray-700 hover:text-brand-600' ?>"><?= h($label) ?></a>
+                    <?php foreach ($astroLinks as [$navHref, $navLabel, $navPages]): ?>
+                    <a href="<?= url($navHref) ?>" class="block py-1 pl-3 <?= in_array($currentPage, $navPages, true) ? 'text-brand-600 font-medium' : 'text-gray-700 hover:text-brand-600' ?>"><?= h($navLabel) ?></a>
                     <?php endforeach; ?>
                     <div class="border-t border-gray-100 pt-1"></div>
 <?php else: ?>
                         <details class="relative astro-menu">
                             <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer <?= $astroActive ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition select-none">Astrology <span class="text-xs" aria-hidden="true">&#9662;</span></summary>
                             <div class="absolute left-0 mt-1 w-48 bg-white border border-gray-200 rounded-lg shadow-lg py-1 z-30">
-                                <?php foreach ($astroLinks as [$href, $label, $pages]): ?>
-                                <a href="<?= url($href) ?>" class="block px-4 py-2 text-sm <?= in_array($currentPage, $pages, true) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:bg-gray-50 hover:text-brand-600' ?>"><?= h($label) ?></a>
+                                <?php foreach ($astroLinks as [$navHref, $navLabel, $navPages]): ?>
+                                <a href="<?= url($navHref) ?>" class="block px-4 py-2 text-sm <?= in_array($currentPage, $navPages, true) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:bg-gray-50 hover:text-brand-600' ?>"><?= h($navLabel) ?></a>
                                 <?php endforeach; ?>
                             </div>
                         </details>

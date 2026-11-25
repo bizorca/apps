@@ -25,6 +25,22 @@ if (claimPendingChart($userId) > 0) {
     setFlash('success', 'Welcome! Your chart is saved. Find it any time under <a class="underline" href="' . h(url('/my-charts.php')) . '">My Charts</a>.');
 }
 
+// A numerology or cardology profile they asked to save before signing in
+// (numerology-profile.php, cardology-profile.php). The redirect is that
+// profile's own URL, so they land on it below.
+require_once AS_ROOT . '/includes/numerology-pages.php';
+require_once AS_ROOT . '/includes/cardology-pages.php';
+$profileSaved = [];
+if (claimPendingNumerology($userId) > 0) {
+    $profileSaved[] = 'Your numerology profile is saved under <a class="underline" href="' . h(url('/numerology.php') . '#my-profiles') . '">Numerology, My profiles</a>.';
+}
+if (claimPendingCardology($userId) > 0) {
+    $profileSaved[] = 'Your cardology profile is saved under <a class="underline" href="' . h(url('/cardology.php') . '#my-profiles') . '">Cardology, My profiles</a>.';
+}
+if ($profileSaved) {
+    setFlash('success', 'Welcome! ' . implode(' ', $profileSaved));
+}
+
 if (claimPendingStarseed($userId)) {
     setFlash('success', 'Welcome! Your star seed lineage is revealed below.'
         . ($tarotId ? ' Your tarot reading is saved too, under Tarot history.' : ''));
@@ -35,6 +51,21 @@ if (claimPendingStarseed($userId)) {
 if ($tarotId) {
     setFlash('success', 'Welcome! Your reading is saved. You can find it any time in your tarot history.');
     header('Location: ' . url('/tarot-reading.php') . '?id=' . $tarotId);
+    exit;
+}
+
+// An I Ching cast (iching-reading.php) or a mandala (mandala.php) they asked to
+// save before signing in. The cast lands on its saved page; the mandala's
+// redirect is its own URL.
+require_once AS_ROOT . '/includes/iching-pages.php';
+require_once AS_ROOT . '/includes/geometry-pages.php';
+if (claimPendingMandala($userId) > 0) {
+    setFlash('success', 'Welcome! Your mandala is saved. Find it any time under <a class="underline" href="' . h(url('/geometry.php')) . '#mine">My mandalas</a>.');
+}
+$ichingId = claimPendingIching($userId);
+if ($ichingId) {
+    setFlash('success', 'Welcome! Your I Ching reading is saved. You can find it any time in your I Ching history.');
+    header('Location: ' . url('/iching-reading.php') . '?id=' . $ichingId);
     exit;
 }
 
