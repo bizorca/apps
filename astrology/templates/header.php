@@ -54,39 +54,43 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
             <div class="flex justify-between h-16">
                 <div class="flex items-center">
                     <a href="/" class="hidden md:inline text-xs text-gray-400 hover:text-brand-600 mr-3" title="All tools">Bizorca Tools /</a>
-                    <a href="<?= url('/') ?>" class="text-2xl font-bold text-brand-600">
+                    <a href="<?= url('/') ?>" class="text-2xl font-bold text-brand-600 whitespace-nowrap">
                         <?= h(APP_NAME) ?>
                     </a>
                     <?php if (isLoggedIn()): ?>
-                    <div class="hidden sm:ml-8 sm:flex sm:space-x-1">
-                        <a href="<?= url('/dashboard.php') ?>" class="<?= $currentPage === 'dashboard.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Dashboard</a>
-                        <a href="<?= url('/reading.php') ?>" class="<?= $currentPage === 'reading.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">My Reading</a>
-                        <a href="<?= url('/weekly-forecasts.php') ?>" class="<?= in_array($currentPage, ['weekly-forecasts.php', 'weekly-forecast.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Forecasts</a>
-                        <a href="<?= url('/meditations.php') ?>" class="<?= in_array($currentPage, ['meditations.php', 'meditation.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Meditations</a>
-                        <a href="<?= url('/starseed-quiz.php') ?>" class="<?= $currentPage === 'starseed-quiz.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Star Seeds</a>
-                        <a href="<?= url('/work-with-jillian.php') ?>" class="<?= $currentPage === 'work-with-jillian.php' ? 'text-violet-700 bg-violet-50' : 'text-violet-700 hover:bg-violet-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Work with Jillian</a>
-                        <a href="<?= url('/settings.php') ?>" class="<?= $currentPage === 'settings.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Settings</a>
+                    <div class="hidden xl:ml-6 xl:flex xl:space-x-0.5">
+                        <a href="<?= url('/dashboard.php') ?>" class="<?= $currentPage === 'dashboard.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Dashboard</a>
+                        <?php $astroMobile = false; require __DIR__ . '/nav-astrology.php'; ?>
+                        <a href="<?= url('/reading.php') ?>" class="<?= $currentPage === 'reading.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">My Reading</a>
+                        <a href="<?= url('/weekly-forecasts.php') ?>" class="<?= in_array($currentPage, ['weekly-forecasts.php', 'weekly-forecast.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Forecasts</a>
+                        <a href="<?= url('/meditations.php') ?>" class="<?= in_array($currentPage, ['meditations.php', 'meditation.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Meditations</a>
+                        <a href="<?= url('/starseed-quiz.php') ?>" class="<?= $currentPage === 'starseed-quiz.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Star Seeds</a>
+                        <a href="<?= url('/tarot.php') ?>" class="<?= in_array($currentPage, ['tarot.php', 'tarot-reading.php', 'tarot-cards.php', 'tarot-card.php', 'tarot-history.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Tarot</a>
+                        <a href="<?= url('/work-with-jillian.php') ?>" class="<?= $currentPage === 'work-with-jillian.php' ? 'text-violet-700 bg-violet-50' : 'text-violet-700 hover:bg-violet-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Work with Jillian</a>
+                        <a href="<?= url('/settings.php') ?>" class="<?= $currentPage === 'settings.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Settings</a>
                     </div>
                     <?php else: ?>
-                    <div class="hidden sm:ml-8 sm:flex sm:space-x-1">
-                        <a href="<?= url('/features.php') ?>" class="<?= $currentPage === 'features.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Features</a>
-                        <a href="<?= url('/starseed-quiz.php') ?>" class="<?= $currentPage === 'starseed-quiz.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Star Seed Quiz</a>
-                        <a href="<?= url('/work-with-jillian.php') ?>" class="<?= $currentPage === 'work-with-jillian.php' ? 'text-violet-700 bg-violet-50' : 'text-violet-700 hover:bg-violet-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Work with Jillian</a>
-                        <a href="<?= url('/pricing.php') ?>" class="<?= $currentPage === 'pricing.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">Pricing</a>
-                        <a href="<?= url('/about.php') ?>" class="<?= $currentPage === 'about.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-3 py-2 rounded-lg text-sm font-medium transition">About</a>
+                    <div class="hidden xl:ml-6 xl:flex xl:space-x-0.5">
+                        <a href="<?= url('/features.php') ?>" class="<?= $currentPage === 'features.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Features</a>
+                        <?php $astroMobile = false; require __DIR__ . '/nav-astrology.php'; ?>
+                        <a href="<?= url('/starseed-quiz.php') ?>" class="<?= $currentPage === 'starseed-quiz.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Star Seed Quiz</a>
+                        <a href="<?= url('/tarot.php') ?>" class="<?= in_array($currentPage, ['tarot.php', 'tarot-reading.php', 'tarot-cards.php', 'tarot-card.php', 'tarot-history.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Tarot</a>
+                        <a href="<?= url('/work-with-jillian.php') ?>" class="<?= $currentPage === 'work-with-jillian.php' ? 'text-violet-700 bg-violet-50' : 'text-violet-700 hover:bg-violet-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Work with Jillian</a>
+                        <a href="<?= url('/pricing.php') ?>" class="<?= $currentPage === 'pricing.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Pricing</a>
+                        <a href="<?= url('/about.php') ?>" class="<?= $currentPage === 'about.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">About</a>
                     </div>
                     <?php endif; ?>
                 </div>
                 <div class="flex items-center space-x-3">
                     <?php if (isLoggedIn()): ?>
                         <?php $user = getCurrentUser(); ?>
-                        <span class="text-sm text-gray-600 hidden sm:inline">Hi, <?= h($user['name']) ?></span>
+                        <span class="text-sm text-gray-600 hidden 2xl:inline whitespace-nowrap">Hi, <?= h($user['name']) ?></span>
                         <a href="<?= '/account/logout.php' ?>" class="text-sm text-gray-500 hover:text-red-600 transition">Logout</a>
                     <?php else: ?>
                         <a href="<?= authUrl('login') ?>" class="text-sm text-gray-700 hover:text-brand-600 transition">Login</a>
                         <a href="<?= authUrl('register') ?>" class="bg-brand-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-brand-700 transition">Sign Up</a>
                     <?php endif; ?>
-                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="sm:hidden text-gray-500 hover:text-gray-700 p-2">
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="xl:hidden text-gray-500 hover:text-gray-700 p-2">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -94,19 +98,23 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
                 </div>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden sm:hidden border-t border-gray-200">
+        <div id="mobile-menu" class="hidden xl:hidden border-t border-gray-200">
             <div class="px-4 py-3 space-y-2">
                 <?php if (isLoggedIn()): ?>
                     <a href="<?= url('/dashboard.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Dashboard</a>
+                    <?php $astroMobile = true; require __DIR__ . '/nav-astrology.php'; ?>
                     <a href="<?= url('/reading.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">My Reading</a>
                     <a href="<?= url('/weekly-forecasts.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Forecasts</a>
                     <a href="<?= url('/meditations.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Meditations</a>
                     <a href="<?= url('/starseed-quiz.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Star Seeds</a>
+                    <a href="<?= url('/tarot.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Tarot</a>
                     <a href="<?= url('/work-with-jillian.php') ?>" class="block text-violet-700 font-medium py-1">Work with Jillian</a>
                     <a href="<?= url('/settings.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Settings</a>
                 <?php else: ?>
                     <a href="<?= url('/features.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Features</a>
+                    <?php $astroMobile = true; require __DIR__ . '/nav-astrology.php'; ?>
                     <a href="<?= url('/starseed-quiz.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Star Seed Quiz</a>
+                    <a href="<?= url('/tarot.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Tarot</a>
                     <a href="<?= url('/work-with-jillian.php') ?>" class="block text-violet-700 font-medium py-1">Work with Jillian</a>
                     <a href="<?= url('/pricing.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Pricing</a>
                     <a href="<?= url('/about.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">About</a>

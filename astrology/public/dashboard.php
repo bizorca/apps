@@ -144,6 +144,19 @@ require AS_ROOT . '/templates/header.php';
             <button type="submit" class="w-full bg-brand-600 text-white py-2.5 rounded-lg hover:bg-brand-700 font-medium">Get My Profile</button>
         </form>
     </div>
+    <div class="bg-white border border-gray-200 rounded-xl p-6 mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+            <h3 class="font-bold text-gray-900">Tarot</h3>
+            <p class="text-sm text-gray-500">Draw a reading any time. No birth details needed.</p>
+        </div>
+        <div class="flex flex-wrap gap-x-4 gap-y-1">
+            <a href="<?= url('/tarot.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Draw a reading &rarr;</a>
+            <a href="<?= url('/tarot-history.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Tarot history</a>
+        </div>
+    </div>
+    <div class="mt-6">
+        <?php require AS_ROOT . '/templates/western-dashboard-card.php'; ?>
+    </div>
     <?php else: ?>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -289,6 +302,9 @@ require AS_ROOT . '/templates/header.php';
             <?php endif; ?>
         </div>
 
+        <!-- Western Birth Chart & Forecast Card -->
+        <?php require AS_ROOT . '/templates/western-dashboard-card.php'; ?>
+
         <!-- Star Seed Card -->
         <?php
         $starseedStmt = $db->prepare("SELECT * FROM as_starseed_results WHERE user_id = ? ORDER BY created_at DESC LIMIT 1");
@@ -333,6 +349,29 @@ require AS_ROOT . '/templates/header.php';
             <?php else: ?>
             <p class="text-sm text-gray-500 mb-2">Discover which star system your soul originates from.</p>
             <a href="<?= url('/starseed-quiz.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Take the Quiz &rarr;</a>
+            <?php endif; ?>
+        </div>
+
+        <!-- Tarot Card -->
+        <?php
+        $tarotStmt = $db->prepare("SELECT COUNT(*) AS n, MAX(created_at) AS last_at FROM as_tarot_readings WHERE user_id = ?");
+        $tarotStmt->execute([$user['id']]);
+        $tarotStats = $tarotStmt->fetch();
+        ?>
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+            <h3 class="font-bold text-gray-900 mb-2">Tarot</h3>
+            <?php if ((int) $tarotStats['n'] > 0): ?>
+            <p class="text-sm text-gray-500 mb-3"><?= (int) $tarotStats['n'] ?> saved reading<?= (int) $tarotStats['n'] === 1 ? '' : 's' ?>, the latest on <?= h(date('M j', strtotime($tarotStats['last_at']))) ?>.</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1">
+                <a href="<?= url('/tarot-history.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Tarot history &amp; trends &rarr;</a>
+                <a href="<?= url('/tarot.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Draw a reading &rarr;</a>
+            </div>
+            <?php else: ?>
+            <p class="text-sm text-gray-500 mb-2">Draw one, three, or five cards. Save a reading to start seeing your patterns.</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1">
+                <a href="<?= url('/tarot.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Draw a reading &rarr;</a>
+                <a href="<?= url('/tarot-history.php') ?>" class="text-brand-600 hover:text-brand-700 text-sm font-medium">Tarot history</a>
+            </div>
             <?php endif; ?>
         </div>
 

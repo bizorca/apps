@@ -21,6 +21,7 @@
                         <li><a href="<?= url('/reading.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Zodiac Reading</a></li>
                         <li><a href="<?= url('/weekly-forecasts.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Weekly Forecasts</a></li>
                         <li><a href="<?= url('/meditations.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Guided Meditations</a></li>
+                        <li><a href="<?= url('/tarot.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Tarot</a></li>
                     </ul>
                 </div>
                 <div>

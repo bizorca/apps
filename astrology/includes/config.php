@@ -137,14 +137,16 @@ function isAstrologyAdmin(int $userId): bool {
 
 /**
  * Remove one person's Astrology data. The shared account is untouched: it
- * belongs to every tool on the site.
+ * belongs to every tool on the site. Saved tarot readings take their cards
+ * with them (as_tarot_reading_cards cascades).
  */
 function removeAstrologyMember(int $userId): void {
     $db = getDB();
     $db->beginTransaction();
     $db->prepare("DELETE FROM as_readings WHERE user_id = ? OR profile_id IN (SELECT id FROM as_profiles WHERE user_id = ?)")->execute([$userId, $userId]);
     $db->prepare("DELETE FROM as_profiles WHERE user_id = ?")->execute([$userId]);
-    foreach (['as_starseed_results', 'as_offer_interest', 'as_api_tokens', 'as_user_meditations', 'as_user_forecasts', 'as_admins', 'as_members'] as $t) {
+    // as_checkins before as_charts: a check-in points at its chart.
+    foreach (['as_checkins', 'as_charts', 'as_tarot_readings', 'as_starseed_results', 'as_offer_interest', 'as_api_tokens', 'as_user_meditations', 'as_user_forecasts', 'as_admins', 'as_members'] as $t) {
         $db->prepare("DELETE FROM {$t} WHERE user_id = ?")->execute([$userId]);
     }
     $db->commit();

@@ -123,6 +123,16 @@ require AS_ROOT . '/templates/header.php';
         <a href="<?= url('/profile.php') ?>?id=<?= $profileId ?>" class="text-sm text-gray-500 hover:text-brand-600 transition">&larr; Back to Chinese profile</a>
     </div>
 
+    <!-- Full birth chart and horoscope links -->
+    <?php $bcDate = sprintf('%04d-%02d-%02d', (int) $profileRow['birth_year'], (int) $profileRow['birth_month'], (int) $profileRow['birth_day']); ?>
+    <div class="mb-6 bg-white border border-gray-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-3 text-sm">
+        <p class="text-gray-700 flex-1">Your Sun sign is one piece. Your full birth chart adds your Moon, Rising sign, houses, and aspects.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-1">
+            <a href="<?= url('/birth-chart.php') ?>?d=<?= h(rawurlencode($bcDate)) ?>" class="text-brand-600 hover:text-brand-700 font-medium">Make my birth chart &rarr;</a>
+            <a href="<?= url('/horoscope.php') ?>?sign=<?= h(strtolower($westernSign)) ?>&amp;period=daily" class="text-brand-600 hover:text-brand-700 font-medium"><?= h($westernSign) ?> horoscope</a>
+        </div>
+    </div>
+
     <!-- Header -->
     <div class="<?= $css['bg'] ?> <?= $css['border'] ?> border rounded-2xl p-8 mb-8 text-center">
         <div class="text-7xl mb-3 leading-none"><?= h($glyph) ?></div>

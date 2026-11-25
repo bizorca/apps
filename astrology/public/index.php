@@ -121,6 +121,32 @@ require AS_ROOT . '/templates/header.php';
     </div>
 </section>
 
+<!-- Western Astrology Promo -->
+<section class="py-16 bg-white border-t border-gray-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-3 text-center">Western astrology</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3 text-center">Your birth chart and your sky, free</h2>
+        <p class="text-gray-600 text-center max-w-2xl mx-auto mb-8">Charts and forecasts are free and need no account. Create a free account to save charts, keep a daily journal, and see your patterns over time.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <a href="<?= url('/birth-chart.php') ?>" class="block bg-white rounded-xl border border-gray-200 p-6 hover:border-brand-400 hover:shadow-sm transition">
+                <p class="text-3xl text-brand-600" aria-hidden="true" style="font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif">&#9737;&#xFE0E;</p>
+                <h3 class="font-bold text-gray-900 mt-2">Birth Chart</h3>
+                <p class="text-sm text-gray-600 mt-1">The full wheel, your Sun, Moon, and Rising, every planet's sign and house, and the aspects between them, worked out to the minute.</p>
+            </a>
+            <a href="<?= url('/horoscopes.php') ?>" class="block bg-white rounded-xl border border-gray-200 p-6 hover:border-brand-400 hover:shadow-sm transition">
+                <p class="text-3xl text-brand-600" aria-hidden="true" style="font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif">&#9800;&#xFE0E;</p>
+                <h3 class="font-bold text-gray-900 mt-2">Horoscopes</h3>
+                <p class="text-sm text-gray-600 mt-1">Daily, weekly, and monthly horoscopes for all twelve signs, built from where the planets really are.</p>
+            </a>
+            <a href="<?= url('/birth-chart.php') ?>" class="block bg-white rounded-xl border border-gray-200 p-6 hover:border-brand-400 hover:shadow-sm transition">
+                <p class="text-3xl text-brand-600" aria-hidden="true" style="font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif">&#9790;&#xFE0E;</p>
+                <h3 class="font-bold text-gray-900 mt-2">Personal Forecast</h3>
+                <p class="text-sm text-gray-600 mt-1">Today's planets read against your own chart: the day's tone, the Moon's house, and the transits that matter most.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
 <!-- Star Seed Quiz Promo -->
 <section class="py-16 bg-white border-t border-gray-100">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -138,6 +164,31 @@ require AS_ROOT . '/templates/header.php';
                     Take the Quiz &rarr;
                 </a>
                 <p class="text-xs text-gray-400 mt-3">Free &middot; about 2 minutes &middot; no account needed to start</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tarot Promo -->
+<section class="py-16 bg-white border-t border-gray-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row gap-8 items-center">
+            <div class="flex gap-2 flex-shrink-0" aria-hidden="true">
+                <?php foreach (['-rotate-6 translate-y-2', '', 'rotate-6 translate-y-2'] as $tilt): ?>
+                <img src="<?= url('/img/tarot/back.webp') ?>" width="600" height="900" alt="" loading="lazy" class="w-16 sm:w-20 rounded-md shadow <?= $tilt ?> bg-brand-200">
+                <?php endforeach; ?>
+            </div>
+            <div class="max-w-2xl">
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-3">Tarot</p>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Draw a card, or three, or five</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Shuffle the full 78-card Rider-Waite-Smith deck and turn the cards over one at a time. Each card comes with its traditional meaning, upright or reversed, written from A. E. Waite's own 1910 guide. Tarot is for reflection, not prediction.
+                </p>
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="<?= url('/tarot.php') ?>" class="inline-block bg-brand-600 text-white px-7 py-3 rounded-lg font-semibold hover:bg-brand-700 transition">Draw a Reading &rarr;</a>
+                    <a href="<?= url('/tarot-cards.php') ?>" class="text-brand-700 hover:text-brand-800 font-medium">Browse the deck</a>
+                </div>
+                <p class="text-xs text-gray-500 mt-3">Free &middot; no account needed &middot; create one to save readings and see your patterns</p>
             </div>
         </div>
     </div>

@@ -48,6 +48,21 @@ require AS_ROOT . '/templates/header.php';
                     <h3 class="font-bold text-gray-900 mb-2">Star Seed Lineage Quiz</h3>
                     <p class="text-sm text-gray-600">12 questions that identify which of 10 stellar lineages resonates most with your soul's nature &mdash; Pleiadian, Sirian, Arcturian, Andromedan, Lyran, and more. Includes a full resonance profile across all 10 types and an AI-generated reading of your specific lineage combination.</p>
                 </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600" style="font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif">&#9737;&#xFE0E;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/birth-chart.php') ?>" class="hover:text-brand-700">Western Birth Chart</a></h3>
+                    <p class="text-sm text-gray-600">A full natal chart from your birth date, time, and place: the wheel, your Sun, Moon, and Rising, each planet's sign and house, the aspects, and your element and modality balance. No birth time? You still get every planet's sign and a note on the Moon. No account needed.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600" style="font-family:'Apple Symbols','Segoe UI Symbol','Noto Sans Symbols 2','DejaVu Sans',sans-serif">&#9790;&#xFE0E;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/horoscopes.php') ?>" class="hover:text-brand-700">Horoscopes and Personal Forecasts</a></h3>
+                    <p class="text-sm text-gray-600">Daily, weekly, and monthly horoscopes for every sun sign, plus a personal forecast read against your own chart. Both are free with no account. A free account saves your charts, keeps a daily mood journal, and shows your patterns over time.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600">&#x2726;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/tarot.php') ?>" class="hover:text-brand-700">Tarot Readings</a></h3>
+                    <p class="text-sm text-gray-600">Draw one, three, or five cards from the full 78-card Rider-Waite-Smith deck, with an optional question and reversed cards. Every card has its traditional meaning, upright and reversed, from A. E. Waite's 1910 guide. Drawing needs no account; a free account saves your readings and shows which cards, suits, and themes keep turning up.</p>
+                </div>
             </div>
         </div>
 

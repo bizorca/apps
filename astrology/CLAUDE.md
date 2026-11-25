@@ -143,3 +143,35 @@ meditations and app settings from the live database, original ids).
 From the repo root: `php -S 127.0.0.1:8080 dev-router.php`, then
 http://127.0.0.1:8080/astrology/. Needs the local `bizorca_tools` database with
 the migrations applied.
+
+## Tarot and Western astrology (added 2026-11-25)
+
+Everything works without an account; an account is needed only to save,
+track, and see trends. Readings and charts live in the URL, so GETs never start
+a session. Signed-out "save" stashes the item in the session (`as_pending_tarot`,
+`as_pending_chart`) and `auth-return.php` claims it after sign-in.
+
+- **Tarot:** `includes/tarot-data.php` (78 RWS cards, Waite 1910 meanings,
+  sources in `docs/SOURCES-tarot.md`), `includes/tarot.php` (shuffle, URL
+  codec, saving, claims). Pages `tarot.php`, `tarot-reading.php`,
+  `tarot-cards.php`, `tarot-card.php`, `tarot-history.php` (trends).
+  Tables `as_tarot_readings`, `as_tarot_reading_cards` (migration 003). Art:
+  `public/img/tarot/<slug>.webp`, made by `bin/generate-tarot-art.py` (Gemini,
+  key `AF_GEMINI_API_KEY` from the server `.env.php`, passed as an env var only);
+  raw PNGs in `art-src/` (gitignored).
+- **Western astrology:** `includes/ephemeris.php` (VSOP87D, Meeus Moon and
+  Pluto; within 10" of JPL Horizons 1900-2100; `php bin/test-ephemeris.php`;
+  method in `docs/EPHEMERIS.md`), `includes/geo.php` (Open-Meteo geocoding,
+  local time to UTC), `includes/natal-meanings.php` and
+  `includes/forecast-meanings.php` (text in `includes/meanings/`, sources in
+  `docs/SOURCES-astrology.md`), `includes/western-chart.php` (URL params,
+  SVG wheel, saved charts), `includes/western-forecast.php` (personal
+  forecasts, sun-sign horoscopes cached in `private_html/data/astrology-horoscopes/`).
+  Pages `birth-chart.php`, `chart.php`, `horoscopes.php`, `horoscope.php`,
+  `forecast-personal.php`, `my-charts.php`, `trends.php`, `checkin.php`,
+  `chart-save.php`, `api/geocode.php`. Tables `as_charts`, `as_checkins`,
+  `as_geo_cache` (migration 004). The old Claude-written forecasts stay as they were.
+- **Built but not yet wired to pages:** cardology (`includes/cardology*.php`,
+  art in `public/img/cards/`), numerology (`includes/numerology.php`), I Ching
+  (`includes/iching.php`), sacred geometry (`public/js/geometry-*.js`,
+  `includes/geometry-content.php`). Each has a `bin/test-*.php` and a `docs/*.md`.
