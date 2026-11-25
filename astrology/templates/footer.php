@@ -42,7 +42,7 @@
             </div>
             <div class="border-t border-gray-800 mt-10 pt-8 flex flex-col sm:flex-row justify-between items-center">
                 <p class="text-sm text-gray-500">&copy; <?= date('Y') ?> <?= h(APP_NAME) ?>. All rights reserved.</p>
-                <p class="text-xs text-gray-600 mt-2 sm:mt-0">Traditional Chinese astrology meets modern insight</p>
+                <p class="text-xs text-gray-600 mt-2 sm:mt-0">Western and Chinese astrology, tarot, cardology, numerology, and the I Ching</p>
             </div>
         </div>
     </footer>

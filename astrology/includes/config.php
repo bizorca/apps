@@ -1,6 +1,6 @@
 <?php
 /*
- * Ba Zi Astrology ("Meridian"), as a tool on tools.bizorca.com/astrology.
+ * Meridian (astrology, tarot, and more), as a tool on tools.bizorca.com/astrology.
  *
  * AS_ROOT is set by public/_bootstrap.php. Account and database come from the
  * shared core in private_html/includes: one users table, one MySQL database,
@@ -21,7 +21,7 @@ foreach ([AS_ROOT . '/../includes', AS_ROOT . '/../private_html/includes'] as $_
 }
 unset($_dir);
 
-define('APP_NAME', 'Ba Zi Astrology');
+define('APP_NAME', 'Meridian');
 define('BASE_PATH', '/astrology');                                         // every url() is under this
 define('APP_URL', (string) tl_env('AS_ORIGIN', 'https://tools.bizorca.com')); // origin only; APP_URL . url('/x.php') is absolute
 define('MAIL_FROM', (string) tl_env('MAIL_FROM', 'Bizorca Tools <tools@bizorca.com>'));

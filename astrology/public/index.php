@@ -11,7 +11,7 @@ $yearInfo = getCurrentYearInfo();
 $animals = getAllAnimals();
 $elements = getAllElements();
 
-$pageTitle = 'Discover Your Chinese Zodiac Path';
+$pageTitle = 'Astrology, Tarot, and More';
 $fullWidth = true;
 require AS_ROOT . '/templates/header.php';
 ?>

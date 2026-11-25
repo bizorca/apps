@@ -10,7 +10,7 @@ require AS_ROOT . '/templates/header.php';
 <div class="bg-gradient-to-br from-brand-600 to-brand-800 py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">About</h1>
-        <p class="mt-4 text-xl text-brand-100 max-w-2xl mx-auto">Traditional Chinese astrology meets modern insight.</p>
+        <p class="mt-4 text-xl text-brand-100 max-w-2xl mx-auto">Astrology, tarot, numerology, and the old ways of reading a life.</p>
     </div>
 </div>
 
