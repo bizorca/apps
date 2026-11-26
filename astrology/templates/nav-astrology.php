@@ -9,6 +9,7 @@ $astroMobile = $astroMobile ?? false;
 $astroLinks = [
     ['/birth-chart.php', 'Birth Chart', ['birth-chart.php', 'chart.php']],
     ['/horoscopes.php', 'Horoscopes', ['horoscopes.php', 'horoscope.php']],
+    ['/vedic.php', 'Vedic Chart', ['vedic.php', 'vedic-chart.php']],
     ['/compatibility.php', 'Compatibility', ['compatibility.php', 'compatibility-reading.php']],
 ];
 if (isLoggedIn()) {

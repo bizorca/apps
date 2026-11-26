@@ -362,6 +362,8 @@ require AS_ROOT . '/templates/header.php';
         <p class="text-sm text-gray-600 mt-1 mb-4">Your personal forecast reads today's planets against this chart: the day's tone, the Moon's house, and the transits that matter most.</p>
         <a href="<?= h($forecastUrl) ?>" class="forecast-link inline-block bg-brand-600 text-white px-6 py-2.5 rounded-lg font-semibold hover:bg-brand-700 transition">See my forecast</a>
     </div>
+
+    <p class="no-print text-center text-sm text-gray-600 mt-6">The same birth in the sidereal zodiac: <a class="underline hover:text-brand-600" href="<?= h(url('/vedic-chart.php') . '?' . $query) ?>">see my Vedic chart</a>. For two people, try <a class="underline hover:text-brand-600" href="<?= h(url('/compatibility.php')) ?>">compatibility</a>.</p>
 </div>
 
 <script>

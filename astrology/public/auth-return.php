@@ -32,6 +32,12 @@ if (claimPendingSynastry($userId) > 0) {
     setFlash('success', 'Welcome! Your pairing is saved. Find it any time under <a class="underline" href="' . h(url('/compatibility.php')) . '#mine">My pairings</a>.');
 }
 
+// A Vedic chart they asked to save before signing in (vedic-chart.php).
+require_once AS_ROOT . '/includes/vedic-pages.php';
+if (claimPendingVedic($userId) > 0) {
+    setFlash('success', 'Welcome! Your Vedic chart is saved. Find it any time under <a class="underline" href="' . h(url('/vedic.php')) . '#mine">My Vedic charts</a>.');
+}
+
 // A numerology or cardology profile they asked to save before signing in
 // (numerology-profile.php, cardology-profile.php). The redirect is that
 // profile's own URL, so they land on it below.

@@ -250,3 +250,21 @@ in `docs/SYNASTRY.md`, text in `includes/meanings/syn-*.php`, sources in
   chart, "Moon approx." labels. No score.
 - Table `as_synastry_pairs` (migration 007, cap 50). Signed-out save goes to
   `as_pending_synastry`, claimed by `claimPendingSynastry()` in auth-return.php.
+
+## Vedic astrology (added 2026-11-25)
+
+Same rules: no account to cast a chart, the chart lives in its URL (the same
+n, d, t, lat, lon, tz, place params as chart.php, plus node=true and
+style=south), an account only to save. Engine `includes/vedic.php` (`as_vd_*`,
+Lahiri ayanamsa from the 1955 definition plus IAU 2006 precession, matches the
+Swiss Ephemeris within 1"; method in `docs/VEDIC.md`; `php bin/test-vedic.php`),
+page helpers and SVG charts in `includes/vedic-pages.php`, text in
+`includes/meanings/vd-*.php`, sources in `docs/SOURCES-vedic.md`.
+- Pages: `vedic.php` (form, sidereal vs tropical, My Vedic charts with rename
+  and delete) and `vedic-chart.php` (North/South Indian D1 and D9, nakshatras,
+  Vimshottari dashas with the current one highlighted, dignities, yogas,
+  Mangal dosha note; POST saves). Whole-sign houses; 365.25-day dasha year;
+  unknown birth time gives a noon chart drawn from the Moon's sign.
+  `chart.php` links to it with the same query.
+- Table `as_vedic_charts` (migration 010, cap 50). Signed-out save goes to
+  `as_pending_vedic`, claimed by `claimPendingVedic()` in auth-return.php.
