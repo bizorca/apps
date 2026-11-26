@@ -3,8 +3,8 @@
 <div class="mt-1 h-[3px] w-32 bg-gradient-to-r from-gold to-navy"></div>
 <p class="mt-2 max-w-3xl text-sm text-muted">
   One Hypnosis Brain item each morning at <?= DailyIdea::SEND_AT ?>am Pacific to <?= h(DailyIdea::TO) ?>,
-  with an explainer and a plate. The writing happens ahead of time in Claude Code ("queue a week of
-  Daily Ideas"); the server only draws the plate and sends. <strong><?= (int) $counts['ahead'] ?></strong>
+  with an explainer<?= DailyIdea::PLATES ? ' and a plate' : '' ?>. The writing happens ahead of time in Claude Code ("queue a week of
+  Daily Ideas"); the server only <?= DailyIdea::PLATES ? 'draws the plate and sends' : 'sends' ?>. <strong><?= (int) $counts['ahead'] ?></strong>
   written and waiting. A morning with nothing queued still sends the raw item.
   <?= number_format((int) $counts['sent']) ?> of <?= number_format((int) $counts['pool']) ?> ideas used.
 </p>
@@ -36,7 +36,7 @@
              class="h-10 w-[72px] shrink-0 rounded border border-black/10 object-cover">
       <?php else: ?>
         <span class="flex h-10 w-[72px] shrink-0 items-center justify-center rounded border border-dashed border-black/15 text-[10px] text-muted">
-          <?= $r['image_error'] ? 'failed' : ($r['status'] === 'queued' ? 'to draw' : 'no plate') ?>
+          <?= $r['image_error'] ? 'failed' : ($r['status'] === 'queued' && DailyIdea::PLATES ? 'to draw' : 'no plate') ?>
         </span>
       <?php endif; ?>
       <span class="flex-1">

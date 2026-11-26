@@ -171,8 +171,9 @@ final class DailyIdea
 
     /**
      * Import one written day: front matter (send_date, idea_id), the explainer,
-     * then ---GEMINI--- and the v3 art direction JSON. Re-importing a queued
-     * row replaces its text and clears its plate so it is drawn again.
+     * then optionally ---GEMINI--- and the v3 art direction JSON (required only
+     * while PLATES is on; briefs since 2026-11-25 have none). Re-importing a
+     * queued row replaces its text and clears its plate so it is drawn again.
      */
     public static function queue(string $raw): array
     {
@@ -204,7 +205,8 @@ final class DailyIdea
         if ($words < 120 || $words > 400) {
             throw new \InvalidArgumentException("{$meta['send_date']}: explainer is $words words (120-400).");
         }
-        if (!is_array($direction) || empty($direction['headline']) || empty($direction['sections'])) {
+        $usable = is_array($direction) && !empty($direction['headline']) && !empty($direction['sections']);
+        if (self::PLATES && !$usable) {
             throw new \InvalidArgumentException("{$meta['send_date']}: no usable art direction after ---GEMINI---.");
         }
 
@@ -212,7 +214,7 @@ final class DailyIdea
             "UPDATE af_daily_sends SET status = 'queued', distilled = ?, direction = ?, model = ?,
                     image_path = NULL, image_prompt = NULL, image_error = NULL, image_tries = 0
               WHERE id = ?",
-            [$body, json_encode($direction, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+            [$body, $usable ? json_encode($direction, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null,
              mb_substr((string) ($meta['model'] ?? 'claude-code'), 0, 60), (int) $row['id']]);
         return ['date' => $row['send_date'], 'words' => $words];
     }
@@ -277,6 +279,9 @@ final class DailyIdea
     public static function draw(array $row): string
     {
         $direction = json_decode((string) $row['direction'], true) ?: [];
+        if (!$direction) {
+            return "no art direction for {$row['send_date']}, so no plate to draw";
+        }
         $source = 'Hypnosis Brain' . ($row['citation'] !== '' ? ' · ' . $row['citation'] : '');
         $prompt = ImagePrompt::fromDirection($direction, 'infographic', $source, self::ATTRIBUTION);
         Database::run('UPDATE af_daily_sends SET image_tries = image_tries + 1, image_prompt = ? WHERE id = ?',
