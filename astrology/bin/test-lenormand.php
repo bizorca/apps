@@ -70,6 +70,15 @@ ok('Anchor wins the game', str_contains($deck[35]['game'], 'winning square'));
 ok('Star pays six', str_contains($deck[16]['game'], 'six marks'));
 ok('Ship goes to the Birds', str_contains($deck[3]['game'], 'Birds at 12'));
 
+// The 1846 sheet as printed in The Evening World, 19 October 1903: conditions the notes must keep.
+ok('sheet: Ring right/left and far', str_contains($deck[25]['sheet'], 'right') && str_contains($deck[25]['sheet'], 'left and far'));
+ok('sheet: Clouds light/dark side', str_contains($deck[6]['sheet'], 'light side') && str_contains($deck[6]['sheet'], 'dark side'));
+ok('sheet: Lilies above/below', str_contains($deck[30]['sheet'], 'Above you') && str_contains($deck[30]['sheet'], 'below you'));
+ok('sheet: Moon beside you', str_contains($deck[32]['sheet'], 'beside you'));
+ok('sheet: Clover pain is short when near', str_contains($deck[2]['sheet'], 'near you, the pain is short'));
+ok('sheet: Rider comes later', str_contains($deck[1]['sheet'], 'some time later'));
+foreach ($deck as $n => $c) ok("card $n sheet has no 'The sheet' prefix", !str_starts_with($c['sheet'], 'The sheet'));
+
 /* ---- classic pairs ---- */
 foreach (as_ln_classic_pairs() as $k => $text) {
     ok("classic $k format", (bool) preg_match('/^([1-9]|[12][0-9]|3[0-6])-([1-9]|[12][0-9]|3[0-6])$/', $k));
@@ -154,7 +163,7 @@ check('distance words', [as_ln_distance_word(1), as_ln_distance_word(3), as_ln_d
 
 /* ---- lean ---- */
 check('lean yes', as_ln_lean([31, 33, 1]), 'yes');
-check('lean no', as_ln_lean([8, 36, 1]), 'no');
+check('lean no', as_ln_lean([8, 36, 15]), 'no');
 check('lean unclear', as_ln_lean([31, 8, 1]), 'unclear');
 
 echo "$passes passed, $fails failed\n";

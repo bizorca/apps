@@ -305,7 +305,7 @@ echo as_ln_css();
                         <p class="font-semibold text-gray-900"><?= $n ?>. <?= h($card['name']) ?>: <span class="font-normal text-gray-700"><?= h($card['noun']) ?></span></p>
                         <?php $pair = as_ln_pair($sig, $n); ?>
                         <p class="text-gray-700"><?= h($pair['text']) ?></p>
-                        <p class="text-gray-500 text-xs mt-0.5">Near you, the 1846 sheet says: <?= h($card['sheet']) ?></p>
+                        <p class="text-gray-500 text-xs mt-0.5">The early instruction sheet: <?= h($card['sheet']) ?></p>
                     </div>
                 </li>
             <?php endforeach; ?>

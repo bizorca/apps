@@ -1,9 +1,9 @@
 # Lenormand sources
 
 What `includes/lenormand-data.php` is built from, and how each source was
-used. All card text (meanings, sheet paraphrases, game notes, pair text) is
+used. All card text (meanings, sheet notes, game notes, pair text) is
 written fresh in modern English; nothing is copied from any modern book or
-translation.
+translation. The sheet notes restate the public-domain 1903 English text.
 
 ## Primary sources (public domain)
 
@@ -33,24 +33,38 @@ instruction leaflet. A copy of the cards and leaflet is in the British Museum
 **The "Philippe Lenormand" instruction sheet, Germany, c. 1846.** The one-page
 sheet sold with most nineteenth-century Petit Lenormand decks in German and,
 in American editions, in English translation (for example the decks of
-Charles Magnus, New York, c. 1855, and McLoughlin Bros., New York, from 1867;
-*The Evening World*, New York, reproduced it on October 19, 1903). It is the
-first written list of the cards' fortune-telling meanings and the source of
-reading a card by its distance from the person.
+Charles Magnus, New York, c. 1855, and McLoughlin Bros., New York, from 1867).
+It is the first written list of the cards' fortune-telling meanings and the
+source of reading a card by its distance from the person. The 1848 Weigel
+catalogue names the original German edition: *Erklärung des Kartenspiels d.
+berühmten Wahrsagerin Mlle. Lenormand*, Coblenz: Reiff, 1846. No copy of the
+German sheet was found online in full.
 
-- Used for: the `sheet` field (each card near and far from the significator),
-  the lucky/unlucky sorting behind `tone`, and the practice of judging
-  distance in the Grand Tableau.
-- Caveat, stated plainly: no scan or full transcription of the sheet could be
-  fetched during this work (Project Gutenberg was down, and the blogs that
-  discuss it refused automated access). The `sheet` notes were written from
-  the widely repeated content of the sheet and checked against secondary
-  summaries (Mary K. Greer, "19th Century American Lenormand Decks," 2015,
-  https://marykgreer.com/2015/03/26/19th-century-american-lenormand-decks/,
-  and articles on the Fox and Coffin entries at globalspiritualstudies.com).
-  Before treating any single near/far note as a quotation of 1846, check it
-  against a facsimile of the sheet. The Tree, Garden, and Mountain notes are
-  the ones most worth checking.
+- Used for: the `sheet` field (each card's conditions: near and far from the
+  significator, the clouds' light and dark sides, left and right, above and
+  below, and neighboring cards), the lucky/unlucky sorting behind `tone`, and
+  the practice of judging distance in the Grand Tableau.
+- Read through: the English printing in *The Evening World* (New York),
+  "The Evening World's Home Magazine," Monday, October 19, 1903, "How to Tell
+  Fortunes No. 1 With Fortune-Telling Cards." It gives all 36 cards in the
+  usual nineteenth-century English translation, the dealing instructions, a
+  sample Grand Tableau for a woman, and "Phillippi's" reading of it. A U.S.
+  newspaper of 1903, so in the public domain. Scan: the photo of the page in
+  Mary K. Greer, "19th Century American Lenormand Decks" (2015),
+  https://marykgreer.com/2015/03/26/19th-century-american-lenormand-decks/
+  (local copy `art-src/lenormand-sheet/evening-world-1903-10-19-scan.jpg`).
+  Original: Library of Congress, Chronicling America, *The Evening World*,
+  LCCN sn83030193, issue of 1903-10-19 (the Home Magazine page; page number
+  not confirmed).
+- Verbatim transcription: `art-src/lenormand-sheet/philippe-sheet-evening-world-1903-verbatim.txt`,
+  spot-checked against the scan for every card; a modern gloss is beside it.
+- How the `sheet` notes were written: each note restates, in plain modern
+  English, every condition the 1903 text gives for that card and nothing it
+  doesn't (2026-11-25; the earlier notes, written from secondary summaries,
+  were replaced wherever they differed). They are our wording, not quotations.
+  Two limits remain. The 1903 text is a translation of the German, so a
+  nuance of the 1846 original may differ; and a few figures in the sample
+  reading are hard to read in the scan (marked `[?]` in the transcription).
 
 ## Later conventions (labeled as such on the pages)
 

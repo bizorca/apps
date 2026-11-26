@@ -55,7 +55,7 @@ require AS_ROOT . '/templates/header.php';
                 </div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2"><?= h($a['when']) ?></p>
                 <p class="text-sm text-gray-600 mb-4"><?= h($a['blurb']) ?></p>
-                <audio controls preload="none" class="w-full" src="<?= h(url('/audio/meditations/' . $a['file'])) ?>"></audio>
+                <audio controls preload="none" class="w-full" src="<?= h(url('/audio/meditations/' . $a['file']) . '?v=' . ($a['v'] ?? 1)) ?>"></audio>
             </div>
             <?php endforeach; ?>
         </div>

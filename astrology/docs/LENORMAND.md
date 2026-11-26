@@ -16,7 +16,7 @@ Diamonds = Bells, Clubs = Acorns, Spades = Leaves; the German 10 is the
 "Daus").
 
 Per card: `keywords`, `meaning` (our text), `sheet` (the near/far reading of
-the c. 1846 instruction sheet, paraphrased), `game` (what Hechtel's 1799
+the 1846 Reiff sheet, in plain English from its 1903 Evening World printing), `game` (what Hechtel's 1799
 board game does on that square, or null for an indifferent square), `tone`
 (+1 lucky, 0 neutral, -1 unlucky), `timing` (later German-school convention,
 null where there is none), and three phrases for the pair engine: `noun`,
