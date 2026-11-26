@@ -2,7 +2,7 @@
 /**
  * The Readings menu, included by header.php: a dropdown in the desktop nav
  * ($readMobile false) and a labeled group in the mobile menu ($readMobile
- * true). Tarot, Lenormand, Numerology, Cardology, I Ching, Runes, Geomancy, and Sacred Geometry, for
+ * true). Tarot, Lenormand, Financial Oracle, Numerology, Cardology, I Ching, Runes, Geomancy, and Sacred Geometry, for
  * everyone. A link is active when the current page is one of its pages or
  * starts with one of its prefixes (the I Ching and geometry pages are named
  * iching*.php, geometry*.php, and mandala*.php).
@@ -11,6 +11,7 @@ $readMobile = $readMobile ?? false;
 $readLinks = [
     ['/tarot.php', 'Tarot', ['tarot']],
     ['/lenormand.php', 'Lenormand', ['lenormand']],
+    ['/oracle.php', 'Financial Oracle', ['oracle']],
     ['/numerology.php', 'Numerology', ['numerology']],
     ['/cardology.php', 'Cardology', ['cardology']],
     ['/iching.php', 'I Ching', ['iching']],

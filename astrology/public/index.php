@@ -20,7 +20,7 @@ require AS_ROOT . '/templates/header.php';
 <section class="bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white pt-16 pb-10">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <h1 class="text-4xl sm:text-5xl font-bold mb-4 leading-tight">Choose your way in</h1>
-        <p class="text-lg text-brand-100 max-w-2xl mx-auto">Western, Vedic, and Chinese astrology, compatibility, the Moon, tarot, Lenormand, runes, numerology, cardology, the I Ching, geomancy, and sacred geometry. Everything here is free and needs no account. Create a free account only if you want to save readings and see your patterns over time.</p>
+        <p class="text-lg text-brand-100 max-w-2xl mx-auto">Western, Vedic, and Chinese astrology, compatibility, the Moon, tarot, Lenormand, a money oracle, runes, numerology, cardology, the I Ching, geomancy, and sacred geometry. Everything here is free and needs no account. Create a free account only if you want to save readings and see your patterns over time.</p>
     </div>
 </section>
 <section class="bg-gray-50 py-10">
@@ -60,6 +60,11 @@ require AS_ROOT . '/templates/header.php';
                 <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Cards</p>
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Lenormand <span aria-hidden="true">&rarr;</span></h3>
                 <p class="text-sm text-gray-600 leading-relaxed">Draw from the 36-card Petit Lenormand, read in pairs, up to the full Grand Tableau.</p>
+            </a>
+            <a href="<?= url('/oracle.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Cards</p>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Financial Oracle <span aria-hidden="true">&rarr;</span></h3>
+                <p class="text-sm text-gray-600 leading-relaxed">Draw a watercolor card about money and feelings, from Jassen Bowman's Financial Reflections deck.</p>
             </a>
             <a href="#ba-zi" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
                 <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Chinese astrology</p>

@@ -83,6 +83,15 @@ require_once AS_ROOT . '/includes/geometry-pages.php';
 if (claimPendingMandala($userId) > 0) {
     setFlash('success', 'Welcome! Your mandala is saved. Find it any time under <a class="underline" href="' . h(url('/geometry.php')) . '#mine">My mandalas</a>.');
 }
+// A Financial Oracle reading they asked to save before signing in (oracle-reading.php).
+require_once AS_ROOT . '/includes/oracle.php';
+$oracleId = claimPendingOracle($userId);
+if ($oracleId) {
+    setFlash('success', 'Welcome! Your oracle reading is saved. You can find it any time in your oracle journal.');
+    header('Location: ' . url('/oracle-reading.php') . '?id=' . $oracleId);
+    exit;
+}
+
 // A Lenormand reading they asked to save before signing in (lenormand-reading.php).
 require_once AS_ROOT . '/includes/lenormand.php';
 $lnId = claimPendingLenormand($userId);
