@@ -171,6 +171,9 @@ require AS_ROOT . '/templates/header.php';
     <div class="mt-6">
         <?php require AS_ROOT . '/templates/numbers-dashboard-card.php'; ?>
     </div>
+    <div class="mt-6">
+        <?php require AS_ROOT . '/templates/moon-today-card.php'; ?>
+    </div>
     <?php else: ?>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -321,6 +324,9 @@ require AS_ROOT . '/templates/header.php';
 
         <!-- Numerology and Cardology: today -->
         <?php require AS_ROOT . '/templates/numbers-dashboard-card.php'; ?>
+
+        <!-- The Moon today -->
+        <?php require AS_ROOT . '/templates/moon-today-card.php'; ?>
 
         <!-- Star Seed Card -->
         <?php

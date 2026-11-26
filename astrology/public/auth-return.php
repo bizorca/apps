@@ -38,6 +38,14 @@ if (claimPendingVedic($userId) > 0) {
     setFlash('success', 'Welcome! Your Vedic chart is saved. Find it any time under <a class="underline" href="' . h(url('/vedic.php')) . '#mine">My Vedic charts</a>.');
 }
 
+// A moon journal entry or home place saved before signing in (moon-day.php,
+// planetary-hours.php). The redirect is the page they came from.
+require_once AS_ROOT . '/includes/moon-pages.php';
+$moonKind = claimPendingMoon($userId);
+if ($moonKind) {
+    setFlash('success', $moonKind === 'journal' ? 'Welcome! Your moon journal entry is saved.' : 'Welcome! Your home place is saved.');
+}
+
 // A numerology or cardology profile they asked to save before signing in
 // (numerology-profile.php, cardology-profile.php). The redirect is that
 // profile's own URL, so they land on it below.

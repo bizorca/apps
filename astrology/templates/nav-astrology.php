@@ -11,11 +11,14 @@ $astroLinks = [
     ['/horoscopes.php', 'Horoscopes', ['horoscopes.php', 'horoscope.php']],
     ['/vedic.php', 'Vedic Chart', ['vedic.php', 'vedic-chart.php']],
     ['/compatibility.php', 'Compatibility', ['compatibility.php', 'compatibility-reading.php']],
+    ['/moon.php', 'Moon Calendar', ['moon.php', 'moon-day.php']],
+    ['/planetary-hours.php', 'Planetary Hours', ['planetary-hours.php']],
 ];
 if (isLoggedIn()) {
     $astroLinks[] = ['/my-charts.php', 'My Charts', ['my-charts.php']];
     $astroLinks[] = ['/forecast-personal.php', 'My Forecast', ['forecast-personal.php']];
     $astroLinks[] = ['/trends.php', 'Trends', ['trends.php']];
+    $astroLinks[] = ['/moon-journal.php', 'Moon Journal', ['moon-journal.php']];
 }
 $astroActive = false;
 foreach ($astroLinks as $al) {

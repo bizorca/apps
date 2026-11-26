@@ -285,3 +285,19 @@ font; `claimPendingRunes()`, session key `as_pending_runes`).
 - Nine symmetrical runes never land merkstave (checked from the geometry). No blank rune.
 - Table `as_rune_casts` (migration 009). Poem originals were corrected by hand
   from an OCR'd scan; spot-check against page images before quoting elsewhere.
+
+## Moon calendar and planetary hours (added 2026-11-25)
+
+Engine `includes/moon.php` (as_mn_*: exact phases, ingresses, void of course, Meeus ch. 54
+eclipses, folk Full Moon names, NOAA-convention sunrise/sunset, planetary hours); method and
+measured accuracy in `docs/MOON.md`, text in `includes/meanings/mn-*.php`, sources in
+`docs/SOURCES-moon.md`, `php bin/test-moon.php [--db]`. Page helpers `includes/moon-pages.php`.
+- Pages: `moon.php?y=&m=&tz=` (month grid, list on phones; events, coming eclipses),
+  `moon-day.php?d=&tz=` (phase, sign favors, garden note, hours, journal; POST saves),
+  `planetary-hours.php?lat=&lon=&tz=&place=[&d=]` (live current hour; city search or
+  browser location; POST saves home), `moon-journal.php` (mood by phase/sign, entries, home place).
+- Optional on all: lat/lon/place, vc=m (void of course with the outer planets; default Sun-Saturn).
+  No tz: one reload with the browser zone. A saved home place fills a missing place and zone.
+- Tables `as_moon_home`, `as_moon_journal` (migration 008). Signed-out saves go to
+  `as_pending_moon`, claimed by `claimPendingMoon()` in auth-return.php.
+- Dashboard partial: `templates/moon-today-card.php` (both dashboard layouts).

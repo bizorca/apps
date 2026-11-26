@@ -46,6 +46,11 @@ require AS_ROOT . '/templates/header.php';
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Vedic Astrology <span aria-hidden="true">&rarr;</span></h3>
                 <p class="text-sm text-gray-600 leading-relaxed">Your Jyotish chart in the sidereal zodiac: North and South Indian charts, your birth nakshatra, and your dasha timeline.</p>
             </a>
+            <a href="<?= url('/moon.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Sky calendar</p>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Moon &amp; Planetary Hours <span aria-hidden="true">&rarr;</span></h3>
+                <p class="text-sm text-gray-600 leading-relaxed">Today's phase and sign, exact New and Full Moon times, void-of-course periods, eclipses, and the planetary hours for your sunrise.</p>
+            </a>
             <a href="<?= url('/tarot.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
                 <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Cards</p>
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Tarot <span aria-hidden="true">&rarr;</span></h3>
