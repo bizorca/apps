@@ -37,8 +37,8 @@ TOOLS=(
   foundry
   pilotage
   burnrate
-  starloom
-  astrology   # redirects only, to /starloom (renamed 2026-11-25)
+  starloom    # redirects only, to starloom.org (moved 2026-11-25)
+  astrology   # redirects only, to starloom.org
   placecard
   timebank
   commonweal
