@@ -268,3 +268,20 @@ page helpers and SVG charts in `includes/vedic-pages.php`, text in
   `chart.php` links to it with the same query.
 - Table `as_vedic_charts` (migration 010, cap 50). Signed-out save goes to
   `as_pending_vedic`, claimed by `claimPendingVedic()` in auth-return.php.
+
+## Runes (added 2026-11-25)
+
+Elder Futhark, same rules: no account to cast, the cast lives in its URL, an
+account only to save. Engine `includes/runes.php` (`as_rn_*`, data in
+`includes/meanings/rn-*.php`, method in `docs/RUNES.md`, sources in
+`docs/SOURCES-runes.md`, `php bin/test-runes.php`); page helpers
+`includes/runes-pages.php` (stone-tile SVG from stroke lists, never the Unicode
+font; `claimPendingRunes()`, session key `as_pending_runes`).
+- Pages: `runes.php` (intro, rune of the day in America/Chicago, GET form;
+  `?cast=1` draws with random_int and 303s with `&new=1` for the animation),
+  `runes-reading.php?s=one|norns|cross&c=4.13.20m&q=` (or `?id=`; POST saves),
+  `runes-list.php`, `rune.php?r=slug`, `runes-history.php` (most drawn,
+  merkstave ratio, ætt shares, question journal).
+- Nine symmetrical runes never land merkstave (checked from the geometry). No blank rune.
+- Table `as_rune_casts` (migration 009). Poem originals were corrected by hand
+  from an OCR'd scan; spot-check against page images before quoting elsewhere.
