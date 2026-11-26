@@ -25,6 +25,13 @@ if (claimPendingChart($userId) > 0) {
     setFlash('success', 'Welcome! Your chart is saved. Find it any time under <a class="underline" href="' . h(url('/my-charts.php')) . '">My Charts</a>.');
 }
 
+// A pairing they asked to save before signing in (compatibility-reading.php).
+// The redirect is the reading's own URL.
+require_once AS_ROOT . '/includes/synastry.php';
+if (claimPendingSynastry($userId) > 0) {
+    setFlash('success', 'Welcome! Your pairing is saved. Find it any time under <a class="underline" href="' . h(url('/compatibility.php')) . '#mine">My pairings</a>.');
+}
+
 // A numerology or cardology profile they asked to save before signing in
 // (numerology-profile.php, cardology-profile.php). The redirect is that
 // profile's own URL, so they land on it below.

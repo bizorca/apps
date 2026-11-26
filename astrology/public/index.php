@@ -36,6 +36,11 @@ require AS_ROOT . '/templates/header.php';
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Horoscopes <span aria-hidden="true">&rarr;</span></h3>
                 <p class="text-sm text-gray-600 leading-relaxed">Daily, weekly, and monthly forecasts for your sun sign, or personal ones from your whole chart.</p>
             </a>
+            <a href="<?= url('/compatibility.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Western astrology</p>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Compatibility <span aria-hidden="true">&rarr;</span></h3>
+                <p class="text-sm text-gray-600 leading-relaxed">Two birth charts side by side: where you click, where you clash, and the chart of the relationship itself.</p>
+            </a>
             <a href="<?= url('/tarot.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
                 <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Cards</p>
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Tarot <span aria-hidden="true">&rarr;</span></h3>

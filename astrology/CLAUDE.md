@@ -233,3 +233,20 @@ JavaScript it is UTC. Save forms carry `tz` too, so the flash survives the redir
   profiles' Personal Day and current period card in `as_members.timezone`.
 - Both landing pages offer to prefill from the primary saved birth chart
   (`as_charts`). Both tables are migration 005.
+
+## Compatibility (added 2026-11-25)
+
+Synastry and the midpoint composite for two people; same rules as the other
+modalities (no account to compare, the pairing lives in its URL, an account
+only to save). Engine and helpers: `includes/synastry.php` (`as_syn_*`, method
+in `docs/SYNASTRY.md`, text in `includes/meanings/syn-*.php`, sources in
+`docs/SOURCES-synastry.md`, `php bin/test-synastry.php [--db]`).
+- Pages: `compatibility.php` (form for two people, fill from saved charts,
+  My pairings with rename and delete) and `compatibility-reading.php?<chart.php
+  params for A>&<the same with a b prefix for B>` (bi-wheel, harmony and friction
+  both directions, house overlays, elements and modalities, composite; POST saves).
+- Orbs 6° with the Sun or Moon, 4° otherwise; slow planets against each other
+  skipped. Unknown times give noon charts: no Ascendant, no overlays into that
+  chart, "Moon approx." labels. No score.
+- Table `as_synastry_pairs` (migration 007, cap 50). Signed-out save goes to
+  `as_pending_synastry`, claimed by `claimPendingSynastry()` in auth-return.php.
