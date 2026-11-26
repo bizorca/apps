@@ -101,6 +101,11 @@ require AS_ROOT . '/templates/header.php';
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Sacred Geometry <span aria-hidden="true">&rarr;</span></h3>
                 <p class="text-sm text-gray-600 leading-relaxed">Your chart as Platonic solids and a personal mandala, plus slow drawing meditations.</p>
             </a>
+            <a href="<?= url('/meditations.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Listen</p>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Guided Meditations <span aria-hidden="true">&rarr;</span></h3>
+                <p class="text-sm text-gray-600 leading-relaxed">Short spoken meditations for settling, sleep, grounding, money worries, and the New and Full Moon.</p>
+            </a>
             <a href="<?= url('/starseed-quiz.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
                 <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Quiz</p>
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Star Seed Quiz <span aria-hidden="true">&rarr;</span></h3>

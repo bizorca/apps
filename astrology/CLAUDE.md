@@ -350,3 +350,14 @@ hypnosis/website/apps/reflections; never hand-edit). The 36 oracle messages in
   (`bin/build-oracle-art.py`). The landing page's financialhypnosis.com/reflections link is the only outbound link.
 - No "not financial advice" line: Jassen gives financial advice.
 - Tables `as_oracle_readings`, `as_oracle_reading_cards` (migration 013).
+
+## Spoken meditations (added 2026-11-25)
+
+`meditations.php` is now public: the spoken meditations (`includes/meditations-audio.php`,
+files in `public/audio/meditations/`, 96 kbps mono) play for anyone; the five element
+meditations below stay members-only. Audio is Jassen's ElevenLabs voice clone ("Jassen
+Teaching", eleven_v4, tags like [softly] [slowly] [long pause]). The model keeps pauses
+under a second, so each take's own pauses are stretched (about 4 s long, 2 s short; no
+other edit to the voice) and set to about -18 LUFS, peaks under -2 dBFS. Scripts, raw
+takes, and both paced takes are in `art-src/meditations/` (gitignored); to add one, write
+the script there, generate, pace, and add a row to `as_med_audio()`.

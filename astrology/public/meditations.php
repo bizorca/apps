@@ -1,30 +1,40 @@
 <?php
+/**
+ * Guided meditations. The spoken ones (includes/meditations-audio.php) are for
+ * everyone, no account; the five element meditations below are for members.
+ */
 require __DIR__ . '/_bootstrap.php';
 require AS_ROOT . '/includes/astrology.php';
-requireLogin();
+require AS_ROOT . '/includes/meditations-audio.php';
 
-$user = getCurrentUser();
-$db = getDB();
-
-// Get user's element
-$stmt = $db->prepare("SELECT zodiac_element FROM as_profiles WHERE user_id = ? ORDER BY id DESC LIMIT 1");
-$stmt->execute([$user['id']]);
-$profile = $stmt->fetch();
-$userElement = $profile ? $profile['zodiac_element'] : null;
-
-// Load all meditations
-$stmt = $db->query("SELECT * FROM as_meditations ORDER BY sort_order ASC");
-$meditations = $stmt->fetchAll();
-
-// Load user's completed meditations
-$stmt = $db->prepare("SELECT meditation_id, completed_at FROM as_user_meditations WHERE user_id = ?");
-$stmt->execute([$user['id']]);
+$audio = as_med_audio();
+$user = isLoggedIn() ? getCurrentUser() : null;
+$meditations = [];
 $userMeditations = [];
-foreach ($stmt->fetchAll() as $um) {
-    $userMeditations[$um['meditation_id']] = $um;
-}
+$userElement = null;
+$hasPremium = false;
+if ($user) {
+    $db = getDB();
 
-$hasPremium = hasActiveSubscription($user['id']);
+    // Get user's element
+    $stmt = $db->prepare("SELECT zodiac_element FROM as_profiles WHERE user_id = ? ORDER BY id DESC LIMIT 1");
+    $stmt->execute([$user['id']]);
+    $profile = $stmt->fetch();
+    $userElement = $profile ? $profile['zodiac_element'] : null;
+
+    // Load all meditations
+    $stmt = $db->query("SELECT * FROM as_meditations ORDER BY sort_order ASC");
+    $meditations = $stmt->fetchAll();
+
+    // Load user's completed meditations
+    $stmt = $db->prepare("SELECT meditation_id, completed_at FROM as_user_meditations WHERE user_id = ?");
+    $stmt->execute([$user['id']]);
+    foreach ($stmt->fetchAll() as $um) {
+        $userMeditations[$um['meditation_id']] = $um;
+    }
+
+    $hasPremium = hasActiveSubscription($user['id']);
+}
 
 $pageTitle = 'Guided Meditations';
 require AS_ROOT . '/templates/header.php';
@@ -32,7 +42,35 @@ require AS_ROOT . '/templates/header.php';
 
 <div class="max-w-4xl mx-auto">
     <h1 class="text-2xl font-bold text-gray-900 mb-2">Guided Meditations</h1>
-    <p class="text-gray-600 mb-8">Five element-based meditations grounded in Traditional Chinese Medicine. <?php if ($userElement): ?>Your element is <span class="font-medium"><?= h($userElement) ?></span>.<?php endif; ?></p>
+    <p class="text-gray-600 mb-8">Short spoken meditations you can play right here, no account needed. Find a comfortable spot, and headphones help.</p>
+
+    <section class="mb-12" aria-labelledby="listen-h">
+        <h2 id="listen-h" class="sr-only">Listen</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <?php foreach ($audio as $a): ?>
+            <div id="<?= h($a['slug']) ?>" class="bg-white border border-gray-200 rounded-xl p-5 scroll-mt-20">
+                <div class="flex items-baseline justify-between gap-3 mb-1">
+                    <h3 class="text-lg font-bold text-gray-900"><?= h($a['title']) ?></h3>
+                    <span class="text-xs text-gray-500 whitespace-nowrap"><?= (int) $a['minutes'] ?> min</span>
+                </div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-brand-600 mb-2"><?= h($a['when']) ?></p>
+                <p class="text-sm text-gray-600 mb-4"><?= h($a['blurb']) ?></p>
+                <audio controls preload="none" class="w-full" src="<?= h(url('/audio/meditations/' . $a['file'])) ?>"></audio>
+            </div>
+            <?php endforeach; ?>
+        </div>
+        <p class="text-xs text-gray-500 mt-4">Read by Jassen Bowman's voice, recreated with ElevenLabs. Please don't listen while driving.</p>
+    </section>
+
+    <h2 class="text-xl font-bold text-gray-900 mb-2">Five element meditations</h2>
+    <p class="text-gray-600 mb-6">Written meditations grounded in Traditional Chinese Medicine, one for each element. <?php if ($userElement): ?>Your element is <span class="font-medium"><?= h($userElement) ?></span>.<?php endif; ?></p>
+
+    <?php if (!$user): ?>
+    <div class="bg-white border border-gray-200 rounded-xl p-6 text-center">
+        <p class="text-gray-600 mb-3">The element meditations are for members. A free account starts you with the one for your element.</p>
+        <a href="<?= authUrl('register') ?>" class="inline-block bg-brand-600 text-white px-5 py-2 rounded-lg text-sm font-medium hover:bg-brand-700 transition">Create a free account</a>
+    </div>
+    <?php else: ?>
 
     <?php if (empty($meditations)): ?>
     <div class="bg-white border border-gray-200 rounded-xl p-8 text-center">
@@ -91,6 +129,7 @@ require AS_ROOT . '/templates/header.php';
         <p class="text-gray-600 mb-3">Unlock all 5 element meditations with Premium.</p>
         <a href="<?= url('/pricing.php') ?>" class="inline-block bg-brand-600 text-white px-6 py-2.5 rounded-lg font-medium hover:bg-brand-700 transition">View Pricing</a>
     </div>
+    <?php endif; ?>
     <?php endif; ?>
     <?php endif; ?>
 </div>
