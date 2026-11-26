@@ -237,18 +237,26 @@ echo as_ln_css();
     $an = as_ln_gt_analysis($cards, $sig);
     $sigCard = $deck[$sig];
     $houseOfSig = $deck[$an['house']];
-    $lineSet = array_flip(array_merge($an['row_cards'], $an['col_cards']));
     $knightSet = array_flip($an['knight']);
     $fateSet = array_flip($an['fate']);
     $otherSig = $sig === AS_LN_MAN ? AS_LN_WOMAN : AS_LN_MAN;
+    $notes = [];
+    foreach ($cards as $i => $n) $notes[$i] = as_ln_gt_sheet_note($cards, $an, $i);
+    $others = array_values(array_filter(array_keys($cards), fn($i) => $i !== $an['pos']));
+    usort($others, fn($a, $b) => [$an['dist'][$a], $a] <=> [$an['dist'][$b], $b]);
+    $bandOrder = ['very near', 'near', 'far', 'very far'];
+    $names = fn(array $ps) => implode(', ', array_map(fn($p) => $deck[$cards[$p]]['name'], $ps));
+    $zoneCards = fn(string $z) => array_values(array_filter($others, fn($p) => $an['zone'][$p] === $z));
+    $sideCards = fn(string $s) => array_values(array_filter($others, fn($p) => $an['side'][$p] === $s));
+    $laterNote = '<span class="inline-block text-[11px] font-semibold uppercase tracking-wide bg-gray-100 text-gray-600 rounded px-1.5 py-0.5 align-middle">Later convention, not from the 1903 sheet</span>';
 ?>
     <div class="max-w-3xl mx-auto text-center text-sm text-gray-600 mb-4">
-        Read for <strong><?= h($sigCard['name']) ?> (<?= $sig ?>)</strong>.
+        Read for <strong><?= h($sigCard['name']) ?> (<?= $sig ?>)</strong>, after the instruction sheet printed in The Evening World, 19 October 1903.
         <a href="<?= h(as_ln_reading_url($spread, $cards, $question, $otherSig)) ?>" class="text-brand-600 hover:text-brand-700 font-medium">Read it for the <?= h($deck[$otherSig]['name']) ?> instead</a>
     </div>
 
     <div class="flex flex-wrap justify-center gap-2 mb-3 text-sm js-only" role="group" aria-label="Highlight on the board">
-        <?php foreach (['all' => 'Everything', 'line' => 'Row and column', 'touch' => 'Touching', 'knight' => 'Knight\'s moves', 'fate' => 'Cards of fate'] as $k => $label): ?>
+        <?php foreach (['all' => 'Everything', 'near' => 'Near and far', 'touch' => 'Touching', 'knight' => 'Knight\'s moves (later)', 'fate' => 'Cards of fate (later)'] as $k => $label): ?>
         <button type="button" data-show="<?= $k ?>" class="gt-show px-3 py-1.5 rounded-full border <?= $k === 'all' ? 'bg-brand-600 text-white border-brand-600' : 'bg-white text-gray-700 border-gray-200 hover:border-brand-300' ?>" aria-pressed="<?= $k === 'all' ? 'true' : 'false' ?>"><?= h($label) ?></button>
         <?php endforeach; ?>
     </div>
@@ -259,23 +267,26 @@ echo as_ln_css();
                 [$r, $c] = as_ln_gt_rc($i);
                 $cls = ['gt-cell'];
                 if ($i === $an['pos']) $cls[] = 'is-sig';
-                if (isset($lineSet[$i])) $cls[] = 'is-line';
+                if (as_ln_gt_is_near($an['band'][$i])) $cls[] = 'is-near';
+                if ($an['band'][$i] === 'very far') $cls[] = 'is-vfar';
                 if (isset($an['touching'][$i])) $cls[] = 'is-touch';
                 if (isset($knightSet[$i])) $cls[] = 'is-knight';
                 if (isset($fateSet[$i])) $cls[] = 'is-fate';
             ?>
             <a href="#house-<?= $i + 1 ?>" class="<?= implode(' ', $cls) ?>" style="grid-row:<?= $r + 1 ?>;grid-column:<?= $c + 1 ?>"
-               title="<?= h($n . '. ' . $deck[$n]['name'] . ' in house ' . ($i + 1) . ', the ' . $deck[$i + 1]['name']) ?>">
+               title="<?= h($n . '. ' . $deck[$n]['name'] . ': ' . as_ln_gt_where($an, $i) . '. House ' . ($i + 1) . ', the ' . $deck[$i + 1]['name'] . ' (later convention).') ?>">
                 <?= as_ln_face($n, 'mini') ?>
                 <span class="gt-mark" aria-hidden="true">&#x265E;&#xFE0E;</span>
                 <span class="gt-name"><?= h($deck[$n]['name']) ?></span>
-                <span class="gt-house">house <?= $i + 1 ?></span>
+                <span class="gt-house"><?= $i === $an['pos'] ? 'you' : h($an['band'][$i]) ?></span>
             </a>
             <?php endforeach; ?>
         </div>
     </div>
     <p class="text-xs text-gray-500 text-center mt-2 mb-8 max-w-2xl mx-auto">
-        Dark orange: your significator. Shaded: its row and column. Outlined: the cards touching it. <span aria-hidden="true">&#x265E;&#xFE0E;</span> a knight's move from it. Tap a card for its house.
+        Dark orange: your significator. Shaded: near you. Outlined: the cards touching it. Under each card, its distance from you.
+        Your right and left are the significator's own: it faces you, so the cards to <em>your</em> left of it are on <em>its</em> right.
+        <span aria-hidden="true">&#x265E;&#xFE0E;</span> a knight's move from it (later convention). Tap a card for its house.
     </p>
 
     <div class="max-w-3xl mx-auto space-y-6">
@@ -283,30 +294,33 @@ echo as_ln_css();
             <h2 class="text-lg font-bold text-gray-900">Where you stand</h2>
             <div class="flex gap-4 mt-3">
                 <div class="w-14 flex-shrink-0"><?= as_ln_face($sig, 'mini') ?></div>
-                <p class="text-sm text-gray-700 leading-relaxed">The <?= h($sigCard['name']) ?> fell in <strong>house <?= $an['house'] ?>, the house of the <?= h($houseOfSig['name']) ?></strong>, so this tableau centers on <?= h($houseOfSig['topic']) ?>.
-                    It lies in row <?= $an['row'] + 1 ?><?= $an['row'] === 4 ? ' (the cards of fate)' : '' ?>, column <?= $an['col'] + 1 ?>.
-                    <?php
-                    $left = $an['col']; $right = ($an['row'] === 4 ? 5 : 7) - $an['col'];
-                    if ($an['row'] === 4) $left = $an['col'] - 2;
-                    ?>
-                    There <?= $left === 1 ? 'is 1 card' : 'are ' . $left . ' cards' ?> behind you on your row and <?= $right === 1 ? '1' : $right ?> ahead of you.
-                    <?= $right === 0 ? 'With nothing ahead of you on your row, look to the cards around you and the cards of fate for what comes next.' : '' ?></p>
+                <div class="text-sm text-gray-700 leading-relaxed space-y-2">
+                    <p>The <?= h($sigCard['name']) ?> lies in row <?= $an['row'] + 1 ?>, column <?= $an['col'] + 1 ?>.
+                    <?= count($zoneCards('above')) ?> cards lie in the rows above you, overshadowing you, and <?= count($zoneCards('below')) ?> in the rows below.
+                    <?= count($sideCards('right')) ?> lie on your right and <?= count($sideCards('left')) ?> on your left.</p>
+                    <p>Of the other 35 cards, <?php
+                        $counts = [];
+                        foreach ($bandOrder as $b) { $k = count(array_filter($others, fn($p) => $an['band'][$p] === $b)); if ($k) $counts[] = $k . ' ' . ($k === 1 ? 'is' : 'are') . ' ' . $b; }
+                        echo h(implode(', ', $counts));
+                    ?>. The sheet reads most cards by how near or far they lie from you.</p>
+                    <p class="text-gray-500"><?= $laterNote ?> Later readers also give each position a house: you fell in <strong>house <?= $an['house'] ?>, the house of the <?= h($houseOfSig['name']) ?></strong> (<?= h($houseOfSig['topic']) ?>).</p>
+                </div>
             </div>
         </section>
 
         <section class="bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
             <h2 class="text-lg font-bold text-gray-900">The cards touching you</h2>
-            <p class="text-sm text-gray-500 mt-1 mb-4">The closest influences. Above is what is on your mind, below what lies under your feet or within your reach, left what is passing, right what is coming.</p>
+            <p class="text-sm text-gray-500 mt-1 mb-4">The closest cards, very near you. The sheet's sample reading calls the card straight above "above your head" and the card straight below "at your feet".</p>
             <ul class="space-y-4">
-            <?php foreach ($an['touching'] as $p => $dir): $n = $cards[$p]; $card = $deck[$n]; ?>
+            <?php foreach ($an['touching'] as $p => $dir): $n = $cards[$p]; $card = $deck[$n]; $note = $notes[$p]; ?>
                 <li class="flex gap-3">
                     <a href="<?= h(as_ln_card_url($n)) ?>" class="w-10 flex-shrink-0"><?= as_ln_face($n, 'mini') ?></a>
                     <div class="min-w-0 text-sm">
                         <p class="text-xs font-semibold uppercase tracking-wide text-gray-500"><?= h(ucfirst($dir)) ?></p>
                         <p class="font-semibold text-gray-900"><?= $n ?>. <?= h($card['name']) ?>: <span class="font-normal text-gray-700"><?= h($card['noun']) ?></span></p>
+                        <?php if ($note): ?><p class="text-gray-700">The 1903 sheet: <?= h($note['text']) ?></p><?php endif; ?>
                         <?php $pair = as_ln_pair($sig, $n); ?>
-                        <p class="text-gray-700"><?= h($pair['text']) ?></p>
-                        <p class="text-gray-500 text-xs mt-0.5">The early instruction sheet: <?= h($card['sheet']) ?></p>
+                        <p class="text-gray-500 text-xs mt-0.5">As a pair with you (later convention): <?= h($pair['text']) ?></p>
                     </div>
                 </li>
             <?php endforeach; ?>
@@ -314,30 +328,42 @@ echo as_ln_css();
         </section>
 
         <section class="bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
-            <h2 class="text-lg font-bold text-gray-900">Your row and your column</h2>
-            <?php
-            $rowLeft = array_values(array_filter($an['row_cards'], fn($p) => $p < $an['pos']));
-            $rowRight = array_values(array_filter($an['row_cards'], fn($p) => $p > $an['pos']));
-            $colUp = array_values(array_filter($an['col_cards'], fn($p) => as_ln_gt_rc($p)[0] < $an['row']));
-            $colDown = array_values(array_filter($an['col_cards'], fn($p) => as_ln_gt_rc($p)[0] > $an['row']));
-            $names = fn(array $ps) => implode(', ', array_map(fn($p) => $deck[$cards[$p]]['name'], $ps));
-            ?>
+            <h2 class="text-lg font-bold text-gray-900">Above and below, right and left</h2>
+            <p class="text-sm text-gray-500 mt-1">As the sheet uses them. Above means every row above you; below, every row below. Right and left are your own, the significator's.</p>
             <dl class="mt-3 space-y-3 text-sm text-gray-700">
-                <div><dt class="font-semibold text-gray-900">Behind you (left on your row)</dt><dd><?= $rowLeft ? h($names($rowLeft)) : 'Nothing: you stand at the start of your row.' ?></dd></div>
-                <div><dt class="font-semibold text-gray-900">Ahead of you (right on your row)</dt><dd><?= $rowRight ? h($names($rowRight)) : 'Nothing: you stand at the end of your row.' ?></dd></div>
-                <div><dt class="font-semibold text-gray-900">Above you in your column</dt><dd><?= $colUp ? h($names($colUp)) : 'Nothing.' ?></dd></div>
-                <div><dt class="font-semibold text-gray-900">Below you in your column</dt><dd><?= $colDown ? h($names($colDown)) : 'Nothing.' ?></dd></div>
+                <div><dt class="font-semibold text-gray-900">Above your head</dt><dd><?= $an['head'] !== null ? h($deck[$cards[$an['head']]]['name']) : 'Nothing: you are in the top row.' ?></dd></div>
+                <div><dt class="font-semibold text-gray-900">Overshadowing you (the rows above)</dt><dd><?= ($z = $zoneCards('above')) ? h($names($z)) : 'Nothing.' ?></dd></div>
+                <div><dt class="font-semibold text-gray-900">At your feet</dt><dd><?= $an['feet'] !== null ? h($deck[$cards[$an['feet']]]['name']) : 'Nothing lies straight below you.' ?></dd></div>
+                <div><dt class="font-semibold text-gray-900">Below you (the rows below)</dt><dd><?= ($z = $zoneCards('below')) ? h($names($z)) : 'Nothing: you are in the bottom row.' ?></dd></div>
+                <div><dt class="font-semibold text-gray-900">On your right (to the reader's left)</dt><dd><?= ($z = $sideCards('right')) ? h($names($z)) : 'Nothing.' ?></dd></div>
+                <div><dt class="font-semibold text-gray-900">On your left (to the reader's right)</dt><dd><?= ($z = $sideCards('left')) ? h($names($z)) : 'Nothing.' ?></dd></div>
             </dl>
-            <?php if ($rowRight): ?>
-            <ul class="space-y-4 mt-5 pt-4 border-t border-gray-100">
-                <?= as_ln_chain(array_merge([$sig], array_map(fn($p) => $cards[$p], $rowRight)), 'Reading ahead along your row') ?>
+        </section>
+
+        <section class="bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
+            <h2 class="text-lg font-bold text-gray-900">What the 1903 sheet says, card by card</h2>
+            <p class="text-sm text-gray-500 mt-1 mb-4">Each card's condition on the sheet, worked out from where it lies, nearest first.
+                "Surrounded by" a card means that card touches it. Near: up to three columns away on your own or the next row, or two rows away within two columns. Far distant: three rows away.</p>
+            <?php foreach ($bandOrder as $b):
+                $inBand = array_values(array_filter($others, fn($p) => $an['band'][$p] === $b && $notes[$p] !== null));
+                if (!$inBand) continue; ?>
+            <h3 class="text-sm font-bold text-gray-900 mt-4 mb-2"><?= h(ucfirst($b)) ?></h3>
+            <ul class="space-y-3">
+                <?php foreach ($inBand as $p): $n = $cards[$p]; $note = $notes[$p]; ?>
+                <li class="flex gap-3 items-start text-sm">
+                    <a href="<?= h(as_ln_card_url($n)) ?>" class="w-9 flex-shrink-0"><?= as_ln_face($n, 'mini') ?></a>
+                    <span class="min-w-0"><span class="font-semibold text-gray-900"><?= $n ?>. <?= h($deck[$n]['name']) ?></span> <span class="text-xs text-gray-500"><?= h(as_ln_gt_where($an, $p)) ?></span>
+                        <span class="block text-gray-700"><?= h($note['text']) ?><?= $note['computed'] ? '' : ' <span class="text-xs text-gray-500">(not worked out from the layout)</span>' ?></span></span>
+                </li>
+                <?php endforeach; ?>
             </ul>
-            <?php endif; ?>
+            <?php endforeach; ?>
         </section>
 
         <section class="bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
             <h2 class="text-lg font-bold text-gray-900">Knight's moves</h2>
-            <p class="text-sm text-gray-500 mt-1 mb-3">Cards a chess knight's jump away (two steps one way, one step the other). Readers call this knighting: these cards reach you indirectly, by a side route.</p>
+            <p class="mt-1"><?= $laterNote ?></p>
+            <p class="text-sm text-gray-500 mt-2 mb-3">Cards a chess knight's jump away (two steps one way, one step the other). Later readers call this knighting: these cards reach you indirectly, by a side route.</p>
             <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <?php foreach ($an['knight'] as $p): $n = $cards[$p]; ?>
                 <li class="flex gap-3 items-start text-sm">
@@ -350,25 +376,27 @@ echo as_ln_css();
 
         <section class="bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
             <h2 class="text-lg font-bold text-gray-900">The cards of fate</h2>
-            <p class="text-sm text-gray-500 mt-1 mb-3">The last four cards, under the board. Many readers take them as where the whole matter is heading.</p>
+            <p class="mt-1"><?= $laterNote ?></p>
+            <p class="text-sm text-gray-500 mt-2 mb-3">The last four cards, under the board. The sheet only says where to lay them; later readers take them as where the whole matter is heading.</p>
             <ul class="space-y-4"><?= as_ln_chain(array_map(fn($p) => $cards[$p], $an['fate']), '') ?></ul>
         </section>
 
         <section class="bg-white border border-gray-200 rounded-xl p-5 sm:p-6">
             <h2 class="text-lg font-bold text-gray-900">The 36 houses</h2>
-            <p class="text-sm text-gray-500 mt-1 mb-4">Each position on the board is the house of the card with that number: position 1 is the house of the Rider, position 36 the house of the Cross. A card falling in a house speaks about that house's part of life. Distance is counted from your significator.</p>
+            <p class="mt-1"><?= $laterNote ?></p>
+            <p class="text-sm text-gray-500 mt-2 mb-4">Later readers make each position the house of the card with that number: position 1 is the house of the Rider, position 36 the house of the Cross. The distance beside each card is the sheet's, counted from your significator.</p>
             <div class="divide-y divide-gray-100">
-            <?php foreach ($cards as $i => $n): $card = $deck[$n]; $house = $deck[$i + 1]; $d = $an['dist'][$i]; ?>
+            <?php foreach ($cards as $i => $n): $card = $deck[$n]; $house = $deck[$i + 1]; ?>
                 <details id="house-<?= $i + 1 ?>" class="py-2 scroll-mt-20"<?= $i === $an['pos'] || isset($an['touching'][$i]) ? ' open' : '' ?>>
                     <summary class="cursor-pointer flex items-center gap-3 text-sm">
                         <span class="w-8 flex-shrink-0"><?= as_ln_face($n, 'mini') ?></span>
                         <span class="min-w-0"><span class="text-gray-500">House <?= $i + 1 ?>, the <?= h($house['name']) ?>:</span> <span class="font-semibold text-gray-900"><?= h($card['name']) ?></span>
-                            <?php if ($i === $an['pos']): ?><span class="text-xs bg-brand-600 text-white rounded-full px-2 py-0.5 ml-1">you</span><?php else: ?><span class="text-xs text-gray-400 ml-1"><?= h(as_ln_distance_word($d)) ?></span><?php endif; ?></span>
+                            <?php if ($i === $an['pos']): ?><span class="text-xs bg-brand-600 text-white rounded-full px-2 py-0.5 ml-1">you</span><?php else: ?><span class="text-xs text-gray-400 ml-1"><?= h($an['band'][$i]) ?></span><?php endif; ?></span>
                     </summary>
                     <div class="pl-11 pt-2 pb-1 text-sm text-gray-700 space-y-1">
                         <p><?= h(ucfirst($card['noun'])) ?> in matters of <?= h($house['topic']) ?>.</p>
-                        <?php if ($i !== $an['pos']): ?>
-                        <p class="text-gray-500">The 1846 sheet on this card by distance: <?= h($card['sheet']) ?></p>
+                        <?php if ($notes[$i] !== null): ?>
+                        <p class="text-gray-500">The 1903 sheet, for where it lies (<?= h(as_ln_gt_where($an, $i)) ?>): <?= h($notes[$i]['text']) ?></p>
                         <?php endif; ?>
                         <a href="<?= h(as_ln_card_url($n)) ?>" class="text-brand-600 hover:text-brand-700 font-medium">More about the <?= h($card['name']) ?> &rarr;</a>
                     </div>

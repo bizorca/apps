@@ -151,6 +151,32 @@ function as_ln_lean(array $cards): string {
 
 /* ──────────────────────────────────────────────────────── grand tableau ───── */
 
+/*
+ * The Grand Tableau follows the early instruction sheet as printed in The
+ * Evening World, 19 October 1903 (art-src/lenormand-sheet/), with Phillippi's
+ * worked sample reading as the test case (bin/test-lenormand.php):
+ *
+ * - Right and left are the significator's own. The figure faces the reader,
+ *   so a card on the reader's left of it is on ITS right (the sample puts the
+ *   Man, one column to the reader's left of the Lady, "at your right").
+ * - Above means the rows above the significator ("overshadow you"); the card
+ *   directly above is "above your head". Below means the rows below; the card
+ *   directly below is "at your feet".
+ * - Distance weights a row step as 1.5 column steps (docs/LENORMAND.md says
+ *   why): kept in half-steps, a column step counts 2 and a row step 3.
+ *   Touching = very near; up to 6 half-steps (3 columns, or 2 rows) = near;
+ *   9 or more (3 rows, or 5 columns) = very far; in between = far.
+ * - "Surrounded by" a card means that card is among the up-to-eight cards
+ *   touching it.
+ *
+ * Houses, knighting, and the cards of fate are later convention, not from the
+ * sheet, and the page labels them so.
+ */
+
+const AS_LN_GT_NEAR     = 6; // half-steps: 3 columns, or 2 rows
+const AS_LN_GT_VERY_FAR = 9; // half-steps: 3 rows, or 5 columns
+const AS_LN_CLOUDS      = 6;
+
 /** Row and column of tableau position $i (0-35): four rows of eight, then four cards under the middle. */
 function as_ln_gt_rc(int $i): array {
     return $i < 32 ? [intdiv($i, 8), $i % 8] : [4, $i - 32 + 2];
@@ -163,10 +189,58 @@ function as_ln_gt_at(int $r, int $c): ?int {
     return null;
 }
 
+/** Weighted distance in half-steps: each column counts 2, each row 3. $dr, $dc are card minus significator. */
+function as_ln_gt_distance(int $dr, int $dc): int {
+    return max(2 * abs($dc), 3 * abs($dr));
+}
+
+/** 'self', 'very near' (touching), 'near', 'far', or 'very far'. */
+function as_ln_gt_band(int $dr, int $dc): string {
+    $d = as_ln_gt_distance($dr, $dc);
+    if ($d === 0) return 'self';
+    if (max(abs($dr), abs($dc)) === 1) return 'very near';
+    if ($d <= AS_LN_GT_NEAR) return 'near';
+    return $d < AS_LN_GT_VERY_FAR ? 'far' : 'very far';
+}
+
+function as_ln_gt_is_near(string $band): bool { return $band === 'very near' || $band === 'near'; }
+function as_ln_gt_is_far(string $band): bool { return $band === 'far' || $band === 'very far'; }
+
+/**
+ * The significator's side of a card: a smaller column (the reader's left) is
+ * the significator's right. 'right', 'left', or 'centre' (same column).
+ */
+function as_ln_gt_side(int $dc): string {
+    return $dc < 0 ? 'right' : ($dc > 0 ? 'left' : 'centre');
+}
+
+/** Label for a card touching the significator, in the sheet's own words where it has them. */
+function as_ln_gt_touch_label(int $dr, int $dc): string {
+    if ($dr === -1 && $dc === 0) return 'above your head';
+    if ($dr === 1 && $dc === 0) return 'at your feet';
+    $side = 'your ' . as_ln_gt_side($dc);
+    if ($dr === 0) return 'at ' . $side;
+    return ($dr < 0 ? 'above' : 'below') . ', on ' . $side;
+}
+
+/** Positions touching position $p (up to eight). */
+function as_ln_gt_neighbors(int $p): array {
+    [$r, $c] = as_ln_gt_rc($p);
+    $out = [];
+    for ($dr = -1; $dr <= 1; $dr++) for ($dc = -1; $dc <= 1; $dc++) {
+        if ($dr === 0 && $dc === 0) continue;
+        $q = as_ln_gt_at($r + $dr, $c + $dc);
+        if ($q !== null) $out[] = $q;
+    }
+    sort($out);
+    return $out;
+}
+
 /**
  * Everything the Grand Tableau page needs about the significator: where it
- * lies, its row and column, the cards touching it, the knight's moves from
- * it, and every card's distance from it.
+ * lies, the cards touching it, each card's distance band, zone (above, level,
+ * below), side, and the sheet's special spots, plus the later-convention
+ * houses, knight's moves, and cards of fate.
  *
  * @param list<int> $cards 36 card numbers, position order
  */
@@ -174,14 +248,9 @@ function as_ln_gt_analysis(array $cards, int $sig): array {
     $pos = array_search($sig, $cards, true);
     [$r, $c] = as_ln_gt_rc($pos);
     $touch = [];
-    $dirs = [
-        [-1, -1, 'above left'], [-1, 0, 'above'], [-1, 1, 'above right'],
-        [0, -1, 'left'], [0, 1, 'right'],
-        [1, -1, 'below left'], [1, 0, 'below'], [1, 1, 'below right'],
-    ];
-    foreach ($dirs as [$dr, $dc, $label]) {
-        $p = as_ln_gt_at($r + $dr, $c + $dc);
-        if ($p !== null) $touch[$p] = $label;
+    foreach (as_ln_gt_neighbors($pos) as $p) {
+        [$rp, $cp] = as_ln_gt_rc($p);
+        $touch[$p] = as_ln_gt_touch_label($rp - $r, $cp - $c);
     }
     $knight = [];
     foreach ([[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]] as [$dr, $dc]) {
@@ -189,26 +258,195 @@ function as_ln_gt_analysis(array $cards, int $sig): array {
         if ($p !== null) $knight[] = $p;
     }
     sort($knight);
-    $row = $col = $dist = [];
+    $row = $col = $dist = $band = $zone = $side = $spot = [];
+    $head = $feet = null;
     foreach ($cards as $i => $n) {
         [$ri, $ci] = as_ln_gt_rc($i);
+        $dr = $ri - $r; $dc = $ci - $c;
         if ($i !== $pos && $ri === $r) $row[] = $i;
         if ($i !== $pos && $ci === $c) $col[] = $i;
-        $dist[$i] = max(abs($ri - $r), abs($ci - $c));
+        $dist[$i] = as_ln_gt_distance($dr, $dc);
+        $band[$i] = as_ln_gt_band($dr, $dc);
+        $zone[$i] = $dr < 0 ? 'above' : ($dr > 0 ? 'below' : 'level');
+        $side[$i] = as_ln_gt_side($dc);
+        $spot[$i] = null;
+        if ($dc === 0 && $dr === -1) { $spot[$i] = 'head'; $head = $i; }
+        if ($dc === 0 && $dr === 1) { $spot[$i] = 'feet'; $feet = $i; }
+        if ($dr === 0 && abs($dc) === 1) $spot[$i] = 'side';
     }
     return [
         'pos' => $pos, 'row' => $r, 'col' => $c,
         'house' => $pos + 1,
         'row_cards' => $row, 'col_cards' => $col,
         'touching' => $touch, 'knight' => $knight,
-        'dist' => $dist,
+        'dist' => $dist, 'band' => $band, 'zone' => $zone, 'side' => $side, 'spot' => $spot,
+        'head' => $head, 'feet' => $feet,
         'fate' => [32, 33, 34, 35],
     ];
 }
 
-/** "near" (touching), "middle" (two or three steps), or "far" (four or more). */
-function as_ln_distance_word(int $d): string {
-    return $d <= 1 ? 'near' : ($d <= 3 ? 'middle distance' : 'far');
+/** Where a card lies from the significator, in words: "near, in the rows above you, on your right". */
+function as_ln_gt_where(array $an, int $i): string {
+    if ($i === $an['pos']) return 'you';
+    if (isset($an['touching'][$i])) return 'very near, ' . $an['touching'][$i];
+    $parts = [$an['band'][$i]];
+    if ($an['zone'][$i] === 'above') $parts[] = 'in the rows above you';
+    if ($an['zone'][$i] === 'below') $parts[] = 'in the rows below you';
+    if ($an['zone'][$i] === 'level') $parts[] = 'on your row';
+    if ($an['side'][$i] === 'centre') $parts[] = $an['zone'][$i] === 'above' ? 'straight above you' : 'straight below you';
+    else $parts[] = 'on your ' . $an['side'][$i];
+    return implode(', ', $parts);
+}
+
+/**
+ * Which of the sheet's conditions applies to the card at position $p, worked
+ * out from the layout. Returns ['clause' => key, 'text' => plain English,
+ * 'computed' => false when the condition cannot be read from the layout (the
+ * Clouds' light or dark side is in the art, the Book's "position" is not
+ * defined, several Trees "together" is not defined)], or null for the
+ * significator and the other figure.
+ *
+ * "Surrounded by clouds" = the Clouds touch it. "Surrounded by unlucky cards"
+ * = more unlucky than lucky cards touch it ('tone', the sheet's own lucky and
+ * unlucky sorting), and "lucky cards surround it" the reverse.
+ */
+function as_ln_gt_sheet_note(array $cards, array $an, int $p): ?array {
+    $deck = as_ln_deck();
+    $n = $cards[$p];
+    if ($p === $an['pos'] || $n === AS_LN_MAN || $n === AS_LN_WOMAN) return null;
+    $band = $an['band'][$p];
+    $near = as_ln_gt_is_near($band);
+    $far = as_ln_gt_is_far($band);
+    $around = array_map(fn($q) => $cards[$q], as_ln_gt_neighbors($p));
+    $clouds = in_array(AS_LN_CLOUDS, $around, true);
+    $tones = array_map(fn($m) => $deck[$m]['tone'], $around);
+    $unlucky = count(array_filter($tones, fn($t) => $t < 0));
+    $lucky = count(array_filter($tones, fn($t) => $t > 0));
+    $cloudsPos = array_search(AS_LN_CLOUDS, $cards, true);
+    $cloudsNearYou = as_ln_gt_is_near($an['band'][$cloudsPos]);
+    $r = fn(string $clause, string $text, bool $computed = true) => ['clause' => $clause, 'text' => $text, 'computed' => $computed];
+
+    switch ($n) {
+        case 1:
+            return $unlucky > $lucky
+                ? $r('surrounded unlucky', 'Unlucky cards surround it, so the sheet\'s good news does not hold.')
+                : $r('good news', 'Unlucky cards don\'t surround it: good news, from home or from abroad, but some time later.');
+        case 2:
+            if ($clouds) return $near
+                ? $r('clouds near', 'The Clouds surround it, but it lies near you: pain, but short, and it soon turns out well.')
+                : $r('clouds', 'The Clouds surround it: great pain.');
+            return $r('good news', 'No clouds surround it: good news.');
+        case 3:
+            return $near
+                ? $r('near', 'Great wealth through trade or inheritance, and lying near you, a journey soon.')
+                : $r('not near', 'Great wealth through trade or inheritance. It isn\'t near you, so no early journey.');
+        case 4:
+            [$hr, $hc] = as_ln_gt_rc($p);
+            return ($an['zone'][$p] === 'below' && $hc >= 2 && $hc <= 5)
+                ? $r('centre under', 'It lies in the centre, under you: beware of the people around you.')
+                : $r('success', 'Success and prosperity in everything you undertake; even if the present is unpleasant, the future is bright.');
+        case 5:
+            return $far
+                ? $r('far', 'Far from you: good health.')
+                : $r('near', 'It lies near you, and the sheet only speaks of the Tree far away. (Several Trees together means every reasonable wish comes true.)');
+        case 6:
+            return $r('side', 'The sheet reads the Clouds by which side faces you: light side toward you, a lucky sign; dark side toward you, something unpleasant soon. That depends on the art, so look at the card.', false);
+        case 7:
+            return $r($band, 'Misfortune, deceit, infidelity, and sorrow, worse the nearer it lies. It lies ' . $band . '.');
+        case 8:
+            return $band === 'very near'
+                ? $r('very near', 'Very near you: dangerous illness, death, or the total loss of your fortune.')
+                : $r('farther', 'It lies ' . $band . ', not very near, so it is less dangerous.');
+        case 10:
+            return $lucky > $unlucky
+                ? $r('lucky around', 'Lucky cards surround it, so the great danger is avoided.')
+                : $r('danger', 'Great danger, and lucky cards don\'t surround it.');
+        case 12:
+            return $far
+                ? $r('far', 'Far from you: a pleasant journey that goes well.')
+                : $r('near', 'Hardships to overcome, but short ones.');
+        case 14:
+            return $near
+                ? $r('near', 'Near you: distrust the people you deal with; some are trying to deceive you.')
+                : $r('far', 'Far away: nothing to fear.');
+        case 16:
+            return $clouds
+                ? $r('clouds', 'The Clouds touch it: a long run of mishaps.')
+                : $r('good luck', 'No clouds near it: good luck in everything you undertake.');
+        case 17:
+            return $r($band, 'A change of home, sooner the nearer the Stork lies. It lies ' . $band . '.');
+        case 18:
+            if ($near) return $r('near', 'Near you: your friends are faithful and sincere.');
+            if ($band === 'very far' && $clouds) return $r('very far clouds', 'Very far from you and surrounded by clouds: be careful about trusting people who call themselves your friends.');
+            return $r('neither', 'It lies ' . $band . ($band === 'very far' ? ' but without clouds' : '') . ', so neither of the sheet\'s readings applies.');
+        case 19:
+            return $clouds
+                ? $r('clouds', 'The Clouds surround it: illness, and depending on the other cards, even death.')
+                : $r('old age', 'No clouds surround it: the hope of a happy old age.');
+        case 20:
+            if ($band === 'very near') return $r('very near', 'Very near you: a close friendship forms.');
+            if ($far) return $r('far', 'Far from you: a warning of false friends.');
+            return $r('company', 'You will visit very respectable company.');
+        case 21:
+            return $near
+                ? $r('near', 'Near you: a warning against a powerful enemy.')
+                : $r('far', 'Far away: you can count on powerful friends.');
+        case 22:
+            if ($clouds) return $r('clouds', 'The Clouds surround it: disaster.');
+            return $far
+                ? $r('far', 'No clouds and far from you: you will find a way to avoid the danger that threatens.')
+                : $r('neither', 'No clouds, but it lies near you, so neither of the sheet\'s readings applies.');
+        case 23:
+            return $near
+                ? $r('near', 'Theft or loss, and lying near you, what was lost comes back.')
+                : $r('far', 'Theft or loss, and lying far away, the loss is permanent.');
+        case 25:
+            if ($an['side'][$p] === 'right') return $r('right', 'On your right: a rich and happy marriage.');
+            if ($an['side'][$p] === 'left' && $far) return $r('left far', 'On your left and far away: a falling-out with the one you love, a marriage called off.');
+            return $r('neither', $an['side'][$p] === 'left'
+                ? 'On your left but near, so neither of the sheet\'s readings applies.'
+                : 'Straight above or below you, neither right nor left, so neither of the sheet\'s readings applies.');
+        case 26:
+            return $r('position', 'You are about to discover a secret, and the sheet says its position shows how, without saying what each position means. Go carefully. It lies ' . as_ln_gt_where($an, $p) . '.', false);
+        case 27:
+            if ($cloudsNearYou) return $r('clouds near you', 'The Clouds lie near you: if their dark side is toward you, expect much grief. (The side is in the art; look at the card.)');
+            if (!$clouds) return $r('luck', 'No clouds near it: luck, through good news from far away.');
+            return $r('neither', 'The Clouds touch the Letter but are not near you, so neither of the sheet\'s readings applies.');
+        case 30:
+            $bits = [];
+            if ($clouds) $bits[] = 'the Clouds surround it: sorrow in the family';
+            if ($an['zone'][$p] === 'above') $bits[] = 'it lies above you: you are virtuous';
+            if ($an['zone'][$p] === 'below') $bits[] = 'it lies below you: your morals are in doubt';
+            if (!$bits) $bits[] = 'a happy life (it lies on your row, neither above nor below you)';
+            $clause = $an['zone'][$p] . ($clouds ? ' clouds' : '');
+            return $r($clause, ucfirst(implode('; ', $bits)) . '.');
+        case 31:
+            return $near
+                ? $r('near', 'Near you: happiness and pleasure.')
+                : $r('far', 'Far away: misfortune and sorrow.');
+        case 32:
+            if ($an['spot'][$p] === 'side') return $r('side', 'At your side: great honors, fortune, and fame.');
+            if ($far) return $r('far', 'Far away: grief and misery.');
+            return $r('neither', 'Near, but not at your side, so neither of the sheet\'s readings applies.');
+        case 33:
+            return $near
+                ? $r('near', 'Near you: a wish or a plan certainly succeeds.')
+                : $r('far', 'Far away: the opposite, a wish or plan that fails.');
+        case 34:
+            return $near
+                ? $r('near', 'Near you: a large fortune from ventures at sea, and a run of successful undertakings.')
+                : $r('far', 'Far away: any speculation fails, however well planned.');
+        case 35:
+            return $far
+                ? $r('far', 'Far away: bitter disappointment in your ideas, and fickleness in love.')
+                : $r('near', 'Success in a venture at sea, an advantage in trade, and true love.');
+        case 36:
+            return $band === 'very near'
+                ? $r('very near', 'Always a bad sign, but very near you: the misfortune won\'t last long.')
+                : $r('bad', 'Always a bad sign.');
+        default: // 9, 11, 13, 15, 24: no positional condition on the sheet
+            return $r('plain', $deck[$n]['sheet']);
+    }
 }
 
 /* ─────────────────────────────────────────────────────────── rendering ───── */
@@ -304,7 +542,9 @@ function as_ln_css(): string {
 .gt-cell .gt-house { display:block; font-size:10px; line-height:1.2; color:#6b7280; text-align:center; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .gt-cell .gt-name { display:block; font-size:11px; line-height:1.15; color:#1f2937; text-align:center; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .gt-mark { position:absolute; right:2px; top:2px; font-size:13px; line-height:1; background:#fff; border-radius:999px; padding:2px 3px; color:#5b21b6; box-shadow:0 0 0 1px #ddd6fe; display:none; }
-.gt-board[data-show="all"] .is-line, .gt-board[data-show="line"] .is-line { background:#fdf2e6; }
+.gt-board[data-show="all"] .is-near, .gt-board[data-show="near"] .is-near { background:#fdf2e6; }
+.gt-board[data-show="near"] .is-touch { background:#fde7c8; }
+.gt-board[data-show="near"] .is-vfar { opacity:.5; }
 .gt-board[data-show="all"] .is-touch, .gt-board[data-show="touch"] .is-touch { background:#fde7c8; box-shadow:inset 0 0 0 2px #e8a56b; }
 .gt-board[data-show="all"] .is-knight .gt-mark, .gt-board[data-show="knight"] .is-knight .gt-mark { display:block; }
 .gt-board[data-show="knight"] .is-knight { background:#ede9fe; }

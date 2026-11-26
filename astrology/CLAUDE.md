@@ -332,6 +332,11 @@ from Hechtel 1799 and the c. 1846 sheet, classic pairs), `includes/lenormand.php
 - Art: `public/img/lenormand/NN-slug.webp` by `bin/generate-lenormand-art.py` (Gemini);
   the art has no text, and `as_ln_face()` overlays the inset and the title.
 - Tables `as_lenormand_readings`, `as_lenormand_reading_cards` (migration 011).
+- Grand Tableau follows the 1903 Evening World printing of the 1846 sheet
+  (`art-src/lenormand-sheet/`, local only): left/right are the significator's own,
+  above/below are whole rows, distance = max(2*cols, 3*rows) half-steps (near <= 6,
+  far 7-8, very far 9+), "surrounded" = touching. Houses, knighting, cards of fate,
+  and pairs are labeled later convention. `docs/LENORMAND.md` has the derivation.
 
 ## Financial Oracle (added 2026-11-25)
 
