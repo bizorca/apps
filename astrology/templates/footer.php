@@ -21,6 +21,8 @@
                         <li><a href="<?= url('/reading.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Zodiac Reading</a></li>
                         <li><a href="<?= url('/weekly-forecasts.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Weekly Forecasts</a></li>
                         <li><a href="<?= url('/meditations.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Guided Meditations</a></li>
+                        <li><a href="<?= url('/birth-chart.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Birth Chart</a></li>
+                        <li><a href="<?= url('/moon.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Moon Calendar</a></li>
                         <li><a href="<?= url('/tarot.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Tarot</a></li>
                         <li><a href="<?= url('/numerology.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Numerology</a></li>
                         <li><a href="<?= url('/cardology.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Cardology</a></li>
@@ -44,7 +46,7 @@
             </div>
             <div class="border-t border-gray-800 mt-10 pt-8 flex flex-col sm:flex-row justify-between items-center">
                 <p class="text-sm text-gray-500">&copy; <?= date('Y') ?> <?= h(APP_NAME) ?>. All rights reserved.</p>
-                <p class="text-xs text-gray-600 mt-2 sm:mt-0">Western and Chinese astrology, tarot, cardology, numerology, and the I Ching</p>
+                <p class="text-xs text-gray-600 mt-2 sm:mt-0">Astrology East and West, cards, numbers, and oracles</p>
             </div>
         </div>
     </footer>

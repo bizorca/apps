@@ -83,6 +83,36 @@ require AS_ROOT . '/templates/header.php';
                     <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/geometry.php') ?>" class="hover:text-brand-700">Sacred Geometry</a></h3>
                     <p class="text-sm text-gray-600">The five Platonic solids sized by your chart's elements, a compass-and-straightedge drawing meditation with a breath pacer, and a personal mandala drawn from your birth chart that you can download as SVG or PNG. Real history, with the modern ideas labeled as modern.</p>
                 </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600">&#x2726;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/compatibility.php') ?>" class="hover:text-brand-700">Compatibility</a></h3>
+                    <p class="text-sm text-gray-600">Two birth charts on one wheel: the aspects between you, read in both directions and sorted into harmony and friction, where each person&rsquo;s planets land in the other&rsquo;s houses, and the composite chart of the relationship itself. No score out of 100, just plain words drawn from the charts.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600">&#x2726;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/vedic.php') ?>" class="hover:text-brand-700">Vedic Astrology</a></h3>
+                    <p class="text-sm text-gray-600">Your Jyotish chart in the sidereal zodiac with the Lahiri ayanamsa: North and South Indian charts, the Navamsa, all nine grahas with their nakshatras, and your Vimshottari dasha timeline with the current period marked. Checked against the Swiss Ephemeris and published charts.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600">&#x2726;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/moon.php') ?>" class="hover:text-brand-700">Moon Calendar and Planetary Hours</a></h3>
+                    <p class="text-sm text-gray-600">A month of Moon phases timed to the minute, Moon signs, void-of-course periods, and eclipses, plus the twelve unequal planetary hours of the day and night for your own sunrise and sunset. A free account keeps a home place and a Moon journal that shows your mood by phase.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600">&#x2726;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/lenormand.php') ?>" class="hover:text-brand-700">Lenormand</a></h3>
+                    <p class="text-sm text-gray-600">The 36-card Petit Lenormand with new painted art, read in pairs the traditional way: three- and five-card lines, the nine-card box, and the full Grand Tableau with houses, near and far cards, and knighting.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600">&#x2726;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/runes.php') ?>" class="hover:text-brand-700">Runes</a></h3>
+                    <p class="text-sm text-gray-600">Cast the 24 runes of the Elder Futhark: one rune, the three Norns, or a five-rune cross. Meanings are built from the three medieval rune poems, with fresh translations, and the page says plainly what is ancient and what is modern.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <div class="text-3xl mb-3 text-brand-600">&#x2726;</div>
+                    <h3 class="font-bold text-gray-900 mb-2"><a href="<?= url('/geomancy.php') ?>" class="hover:text-brand-700">Geomancy</a></h3>
+                    <p class="text-sm text-gray-600">The medieval European art of sixteen figures. Cast at random or mark the sand yourself, then read the shield chart, the twelve houses, and the Judge&rsquo;s answer to your question, following Agrippa.</p>
+                </div>
             </div>
         </div>
 

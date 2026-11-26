@@ -317,3 +317,18 @@ method in `docs/GEOMANCY.md`, sources in `docs/SOURCES-geomancy.md`,
   `geomancy-figure.php?f=<slug>`, `geomancy-history.php` (Judge frequency, journal).
 - Table `as_geomancy_readings` (migration 012). Signed-out save goes to
   `as_pending_geomancy`, claimed by `claimPendingGeomancy()` in auth-return.php.
+
+## Lenormand (added 2026-11-25)
+
+Same rules as tarot: no account to draw, the reading lives in its URL, an
+account only to save. `includes/lenormand-data.php` (36 cards, insets, meanings
+from Hechtel 1799 and the c. 1846 sheet, classic pairs), `includes/lenormand.php`
+(`as_ln_*`: spreads, codec, pair engine, Grand Tableau geometry, saving,
+`claimPendingLenormand()`, session key `as_pending_lenormand`). Method in
+`docs/LENORMAND.md`, sources in `docs/SOURCES-lenormand.md`, `php bin/test-lenormand.php`.
+- Pages: `lenormand.php` (GET form; `?draw=1` 303s to the reading),
+  `lenormand-reading.php?s=line3|line5|box9|gt&c=1,27,31&g=28|29&q=` (or `?id=`;
+  POST saves), `lenormand-cards.php`, `lenormand-card.php?c=N`, `lenormand-history.php`.
+- Art: `public/img/lenormand/NN-slug.webp` by `bin/generate-lenormand-art.py` (Gemini);
+  the art has no text, and `as_ln_face()` overlays the inset and the title.
+- Tables `as_lenormand_readings`, `as_lenormand_reading_cards` (migration 011).

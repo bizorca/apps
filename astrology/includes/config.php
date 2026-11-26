@@ -146,7 +146,7 @@ function removeAstrologyMember(int $userId): void {
     $db->prepare("DELETE FROM as_readings WHERE user_id = ? OR profile_id IN (SELECT id FROM as_profiles WHERE user_id = ?)")->execute([$userId, $userId]);
     $db->prepare("DELETE FROM as_profiles WHERE user_id = ?")->execute([$userId]);
     // as_checkins before as_charts: a check-in points at its chart.
-    foreach (['as_checkins', 'as_charts', 'as_tarot_readings', 'as_iching_readings', 'as_mandalas', 'as_synastry_pairs', 'as_vedic_charts', 'as_rune_casts', 'as_geomancy_readings', 'as_moon_journal', 'as_moon_home', 'as_nu_profiles', 'as_cd_profiles', 'as_starseed_results', 'as_offer_interest', 'as_api_tokens', 'as_user_meditations', 'as_user_forecasts', 'as_admins', 'as_members'] as $t) {
+    foreach (['as_checkins', 'as_charts', 'as_tarot_readings', 'as_iching_readings', 'as_mandalas', 'as_synastry_pairs', 'as_vedic_charts', 'as_rune_casts', 'as_lenormand_readings', 'as_geomancy_readings', 'as_moon_journal', 'as_moon_home', 'as_nu_profiles', 'as_cd_profiles', 'as_starseed_results', 'as_offer_interest', 'as_api_tokens', 'as_user_meditations', 'as_user_forecasts', 'as_admins', 'as_members'] as $t) {
         $db->prepare("DELETE FROM {$t} WHERE user_id = ?")->execute([$userId]);
     }
     $db->commit();
