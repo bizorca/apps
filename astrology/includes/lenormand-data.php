@@ -58,7 +58,7 @@ function as_ln_deck(): array {
         [5, 'tree', 'Tree', [], '7', 'hearts', '7 of Hearts',
             ['health', 'growth', 'roots', 'patience', 'life force'],
             'The Tree is health, vitality, and slow growth. It speaks of roots: family history, long-standing patterns, and the body you live in. Nothing about the Tree is quick; it grows by seasons. When it shows up, take care of your health and give the matter time.',
-            'The Tree is the sheet\'s health card. Its neighbors decide the reading: with heavy cards near you it warns of illness, with light ones it promises good health.',
+            'Far from you, the sheet reads good health. Several trees together strengthen the promise of reasonable wishes fulfilled and a bright future.',
             'Hechtel\'s Fox (14) leads players astray, and they must take refuge in the Wood (5).',
             0, 'Slow: months or seasons',
             'health and growth', 'that grows slowly and touches health', 'health, roots, and growth',
