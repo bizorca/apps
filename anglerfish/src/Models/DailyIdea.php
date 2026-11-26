@@ -33,6 +33,10 @@ final class DailyIdea
     public const ATTRIBUTION = 'hypnologue';
     private const MAX_TRIES  = 3;
     public const BATCH       = 90;    // days written per Claude Code session
+    // Infographic plates. Jassen turned them off 2026-11-25: the cron draws none
+    // and the email carries none, even for rows that already have one. daily-draw
+    // still draws by hand, for the /daily pages.
+    public const PLATES      = false;
     public const REMIND_AT   = 14;    // remind when this few written days are left
 
     public const STATUSES = [
@@ -256,6 +260,9 @@ final class DailyIdea
      */
     public static function drawNext(): ?string
     {
+        if (!self::PLATES) {
+            return null;
+        }
         $row = Database::one(
             "SELECT s.*, i.citation FROM af_daily_sends s JOIN af_daily_ideas i ON i.id = s.idea_id
               WHERE s.status = 'queued' AND s.image_path IS NULL AND s.image_tries < ?
@@ -324,7 +331,7 @@ final class DailyIdea
             }
         }
         // Last chance at a plate if the cron runs before 6 did not get one.
-        if (!$dryRun && $row['status'] === 'queued' && !$row['image_path'] && (int) $row['image_tries'] < self::MAX_TRIES) {
+        if (self::PLATES && !$dryRun && $row['status'] === 'queued' && !$row['image_path'] && (int) $row['image_tries'] < self::MAX_TRIES) {
             self::draw(self::sendRow((int) $row['id']));
             $row = Database::one('SELECT * FROM af_daily_sends WHERE id = ?', [(int) $row['id']]);
         }
@@ -341,7 +348,7 @@ final class DailyIdea
         $title = self::niceTitle($idea['title']);
         $subject = 'Hypnosis Brain — ' . $date->format('F j') . ': ' . $title;
         $link = 'https://tools.bizorca.com' . url('/daily/' . (int) $idea['id']);
-        $image = !empty($row['image_path']) ? af_file($row['image_path']) : null;
+        $image = self::PLATES && !empty($row['image_path']) ? af_file($row['image_path']) : null;
         if ($image && is_file($image)) {
             $image = Resize::forWeb($image);
         } else {
@@ -381,7 +388,7 @@ final class DailyIdea
         $kicker = "Hypnosis Brain · {$idea['topic']} · " . self::niceTitle($idea['section']);
         $source = $idea['title'] . '. ' . $idea['body'];
         $cite = $idea['citation'] !== '' ? '(' . $idea['citation'] . ')' : '';
-        $dry = 'The queue ran dry, so this one has no explainer or plate. '
+        $dry = 'The queue ran dry, so this one has no explainer. '
              . 'Ask Claude Code to queue more Daily Ideas.';
 
         $text = "$title\n$kicker\n\n"
