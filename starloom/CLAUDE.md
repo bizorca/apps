@@ -12,7 +12,7 @@ Dual-system astrology: Chinese Ba Zi / Four Pillars (with TCM) and Western sun
 signs, plus the Star Seed lineage quiz, AI-generated readings and weekly
 forecasts, five element meditations, and the "Work with Jillian" offer ladder
 (the app is the free lead magnet for Jillian Ribbons' readings; prices on that
-page are PLACEHOLDERS). A JSON API serves the iOS companion app (`iOS-apps/Meridian/`, to be renamed Starloom).
+page are PLACEHOLDERS). A JSON API serves the iOS companion app (`iOS-apps/Starloom/`).
 
 **Ported 2026-10-08** from the original at `Archipelago/deprecated/astrology`
 (astrology.bizorca.com, frozen 2026-10-01, no DNS since). Read `../CLAUDE.md`
