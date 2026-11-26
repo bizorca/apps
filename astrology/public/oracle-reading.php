@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    tl_session(true);
     $_SESSION['as_pending_oracle'] = [
         'spread' => $spread, 'cards' => as_or_encode($cards), 'day' => $day,
         'question' => $question, 'note' => $note,

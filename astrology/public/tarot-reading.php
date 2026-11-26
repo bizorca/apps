@@ -42,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Not signed in: hold it until auth-return.php claims it.
+    tl_session(true);
     $_SESSION['as_pending_tarot'] = [
         'spread'   => $spread,
         'cards'    => as_tarot_encode($cards),

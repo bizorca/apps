@@ -361,3 +361,18 @@ under a second, so each take's own pauses are stretched (about 4 s long, 2 s sho
 other edit to the voice) and set to about -18 LUFS, peaks under -2 dBFS. Scripts, raw
 takes, and both paced takes are in `art-src/meditations/` (gitignored); to add one, write
 the script there, generate, pace, and add a row to `as_med_audio()`.
+
+## Sound healing (added 2026-11-25)
+
+Every sound is synthesized live in the browser with the Web Audio API (no audio files).
+Engine `public/js/sound-engine.js` (voices, stage timelines, wave-shaper limiter under -1 dBFS),
+page script `public/js/sound-player.js`; data, presets, mix codec, saving in `includes/sound.php`
+(`as_snd_*`, `claimPendingSound()`, session key `as_pending_sound`), copy in `includes/sound-content.php`.
+Method in `docs/SOUND.md`, sources in `docs/SOURCES-sound.md`; `php bin/test-sound.php [--db]` and
+`python3 bin/test-sound-engine.py [--pages http://127.0.0.1:PORT]` (renders every preset offline).
+- Pages: `sound.php` (chooser, My mixes, About these frequencies), `sound-play.php?p=<preset>[&len=][&tune=432][&pl=]`
+  or `?mix=bin_200_10_40~pink_25[&t=][&br=][&n=]` (player and mixer; POST saves a mix or logs a session),
+  `sound-history.php` (calm before/after trend, saved mixes, session log).
+- Planetary without `pl` reloads once with the browser's weekday ruler. No medical claims anywhere.
+- Tables `as_sound_mixes` (cap 50), `as_sound_sessions` (migration 014).
+- Every signed-out pending save calls `tl_session(true)` before writing `$_SESSION` (added to all pages 2026-11-25).

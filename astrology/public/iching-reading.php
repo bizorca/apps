@@ -41,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Not signed in: hold it until auth-return.php claims it.
+    tl_session(true);
     $_SESSION['as_pending_iching'] = ['v' => implode('', $cast['values']), 'm' => $m, 'q' => $question, 'note' => $note];
     $page = ($_POST['then'] ?? '') === 'login' ? 'login' : 'register';
     header('Location: ' . authUrl($page, as_ic_reading_url($cast['values'], $m, $question)), true, 303);

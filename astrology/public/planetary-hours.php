@@ -43,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: ' . url('/planetary-hours.php'), true, 303);
         exit;
     }
+    tl_session(true);
     $_SESSION['as_pending_moon'] = ['kind' => 'home', 'lat' => $lat, 'lon' => $lon, 'tz' => $tzPost, 'place' => $place];
     $page = ($_POST['then'] ?? '') === 'login' ? 'login' : 'register';
     header('Location: ' . authUrl($page, url('/planetary-hours.php')), true, 303);

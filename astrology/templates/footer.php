@@ -21,6 +21,7 @@
                         <li><a href="<?= url('/reading.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Zodiac Reading</a></li>
                         <li><a href="<?= url('/weekly-forecasts.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Weekly Forecasts</a></li>
                         <li><a href="<?= url('/meditations.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Guided Meditations</a></li>
+                        <li><a href="<?= url('/sound.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Sound Healing</a></li>
                         <li><a href="<?= url('/birth-chart.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Birth Chart</a></li>
                         <li><a href="<?= url('/moon.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Moon Calendar</a></li>
                         <li><a href="<?= url('/tarot.php') ?>" class="text-sm text-gray-400 hover:text-white transition">Tarot</a></li>

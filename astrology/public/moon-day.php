@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: ' . $back . '#journal', true, 303);
         exit;
     }
+    tl_session(true);
     $_SESSION['as_pending_moon'] = ['kind' => 'journal', 'd' => $d, 'tz' => $tzPost, 'mood' => $mood, 'note' => $note];
     $page = ($_POST['then'] ?? '') === 'login' ? 'login' : 'register';
     header('Location: ' . authUrl($page, $back . '#journal'), true, 303);

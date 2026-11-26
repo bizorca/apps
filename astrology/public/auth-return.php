@@ -46,6 +46,14 @@ if ($moonKind) {
     setFlash('success', $moonKind === 'journal' ? 'Welcome! Your moon journal entry is saved.' : 'Welcome! Your home place is saved.');
 }
 
+// A sound mix or session log saved before signing in (sound-play.php). The
+// redirect is the mix's own URL, or sound-history.php for a log.
+require_once AS_ROOT . '/includes/sound.php';
+$soundKind = claimPendingSound($userId);
+if ($soundKind) {
+    setFlash('success', $soundKind === 'mix' ? 'Welcome! Your mix is saved under Sound, My mixes.' : 'Welcome! Your session is logged.');
+}
+
 // A numerology or cardology profile they asked to save before signing in
 // (numerology-profile.php, cardology-profile.php). The redirect is that
 // profile's own URL, so they land on it below.

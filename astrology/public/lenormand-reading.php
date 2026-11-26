@@ -43,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    tl_session(true);
     $_SESSION['as_pending_lenormand'] = [
         'spread' => $spread, 'cards' => as_ln_encode($cards), 'sig' => $sig,
         'question' => $question, 'note' => $note,

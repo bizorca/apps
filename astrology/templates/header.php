@@ -64,6 +64,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
                         <a href="<?= url('/reading.php') ?>" class="<?= $currentPage === 'reading.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">My Reading</a>
                         <a href="<?= url('/weekly-forecasts.php') ?>" class="<?= in_array($currentPage, ['weekly-forecasts.php', 'weekly-forecast.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Forecasts</a>
                         <a href="<?= url('/meditations.php') ?>" class="<?= in_array($currentPage, ['meditations.php', 'meditation.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Meditations</a>
+                        <a href="<?= url('/sound.php') ?>" class="<?= in_array($currentPage, ['sound.php', 'sound-play.php', 'sound-history.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Sound</a>
                         <a href="<?= url('/starseed-quiz.php') ?>" class="<?= $currentPage === 'starseed-quiz.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Star Seeds</a>
                         <?php $readMobile = false; require __DIR__ . '/nav-readings.php'; ?>
                         <a href="<?= url('/work-with-jillian.php') ?>" class="<?= $currentPage === 'work-with-jillian.php' ? 'text-violet-700 bg-violet-50' : 'text-violet-700 hover:bg-violet-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Work with Jillian</a>
@@ -74,6 +75,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
                         <a href="<?= url('/features.php') ?>" class="<?= $currentPage === 'features.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Features</a>
                         <?php $astroMobile = false; require __DIR__ . '/nav-astrology.php'; ?>
                         <a href="<?= url('/meditations.php') ?>" class="<?= in_array($currentPage, ['meditations.php', 'meditation.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Meditations</a>
+                        <a href="<?= url('/sound.php') ?>" class="<?= in_array($currentPage, ['sound.php', 'sound-play.php', 'sound-history.php']) ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Sound</a>
                         <a href="<?= url('/starseed-quiz.php') ?>" class="<?= $currentPage === 'starseed-quiz.php' ? 'text-brand-600 bg-brand-50' : 'text-gray-700 hover:text-brand-600 hover:bg-gray-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Star Seed Quiz</a>
                         <?php $readMobile = false; require __DIR__ . '/nav-readings.php'; ?>
                         <a href="<?= url('/work-with-jillian.php') ?>" class="<?= $currentPage === 'work-with-jillian.php' ? 'text-violet-700 bg-violet-50' : 'text-violet-700 hover:bg-violet-50' ?> px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition">Work with Jillian</a>
@@ -107,6 +109,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
                     <a href="<?= url('/reading.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">My Reading</a>
                     <a href="<?= url('/weekly-forecasts.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Forecasts</a>
                     <a href="<?= url('/meditations.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Meditations</a>
+                    <a href="<?= url('/sound.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Sound Healing</a>
                     <a href="<?= url('/starseed-quiz.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Star Seeds</a>
                     <?php $readMobile = true; require __DIR__ . '/nav-readings.php'; ?>
                     <a href="<?= url('/work-with-jillian.php') ?>" class="block text-violet-700 font-medium py-1">Work with Jillian</a>
@@ -115,6 +118,7 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
                     <a href="<?= url('/features.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Features</a>
                     <?php $astroMobile = true; require __DIR__ . '/nav-astrology.php'; ?>
                     <a href="<?= url('/meditations.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Meditations</a>
+                    <a href="<?= url('/sound.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Sound Healing</a>
                     <a href="<?= url('/starseed-quiz.php') ?>" class="block text-gray-700 hover:text-brand-600 py-1">Star Seed Quiz</a>
                     <?php $readMobile = true; require __DIR__ . '/nav-readings.php'; ?>
                     <a href="<?= url('/work-with-jillian.php') ?>" class="block text-violet-700 font-medium py-1">Work with Jillian</a>

@@ -42,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Not signed in: hold it until auth-return.php claims it.
+    tl_session(true);
     $_SESSION['as_pending_geomancy'] = ['m' => $chart['code'], 'h' => (string) $house, 'how' => $method, 'q' => $question, 'note' => $note];
     $page = ($_POST['then'] ?? '') === 'login' ? 'login' : 'register';
     header('Location: ' . authUrl($page, as_gm_reading_url($chart['code'], $house, $method, $question)), true, 303);

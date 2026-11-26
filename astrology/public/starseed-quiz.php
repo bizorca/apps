@@ -447,6 +447,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['quiz_submit'])) {
     // Anonymous visitor: hold the scored result in the session and send them
     // to registration to reveal it. No AI call yet — signup stays fast.
     if (!$user) {
+        tl_session(true);
         $_SESSION['as_pending_starseed'] = [
             'primary_lineage'   => $primaryLineage,
             'secondary_lineage' => $secondaryLineage,

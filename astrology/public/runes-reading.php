@@ -39,6 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Not signed in: hold it until auth-return.php claims it.
+    tl_session(true);
     $_SESSION['as_pending_runes'] = ['s' => $cast['spread'], 'c' => as_rn_encode($cast['draws']), 'q' => $question, 'note' => $note];
     $page = ($_POST['then'] ?? '') === 'login' ? 'login' : 'register';
     header('Location: ' . authUrl($page, as_rn_reading_url($cast, $question)), true, 303);

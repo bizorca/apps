@@ -21,6 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $label = as_w_clean_text($_POST['label'] ?? '', 60);
     $userId = getCurrentUserId();
     if (!$userId) {
+        tl_session(true);
         $_SESSION['as_pending_mandala'] = ['params' => $p, 'label' => $label];
         $intent = ($_POST['intent'] ?? '') === 'login' ? 'login' : 'register';
         header('Location: ' . authUrl($intent, as_geo_mandala_url($p)), true, 303);
