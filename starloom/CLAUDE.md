@@ -10,6 +10,6 @@ What is left: `public/_redirect.php` and one stub per old page
 `https://starloom.org/<page>?<query>`: 301 for GET and HEAD, 308 otherwise, so
 the iOS app's old POSTs keep their bodies. No session, no cookie.
 
-The `as_` tables in the tools database are left in place, unused; the live
-copies are in the starloom.org database. Keep `starloom` in `deploy.sh`'s
+The `as_` tables and their `schema_migrations` rows were deleted from the
+tools database after a row-for-row check against the starloom.org copy. Keep `starloom` in `deploy.sh`'s
 TOOLS so the stubs keep deploying (dropping it would make the preflight refuse).
