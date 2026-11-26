@@ -83,6 +83,15 @@ require_once AS_ROOT . '/includes/geometry-pages.php';
 if (claimPendingMandala($userId) > 0) {
     setFlash('success', 'Welcome! Your mandala is saved. Find it any time under <a class="underline" href="' . h(url('/geometry.php')) . '#mine">My mandalas</a>.');
 }
+// A geomancy reading they asked to save before signing in (geomancy-reading.php).
+require_once AS_ROOT . '/includes/geomancy-pages.php';
+$geoId = claimPendingGeomancy($userId);
+if ($geoId) {
+    setFlash('success', 'Welcome! Your geomancy reading is saved. You can find it any time in your geomancy history.');
+    header('Location: ' . url('/geomancy-reading.php') . '?id=' . $geoId);
+    exit;
+}
+
 // A rune cast they asked to save before signing in (runes-reading.php).
 require_once AS_ROOT . '/includes/runes-pages.php';
 $runesId = claimPendingRunes($userId);

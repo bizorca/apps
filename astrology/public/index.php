@@ -81,6 +81,11 @@ require AS_ROOT . '/templates/header.php';
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Runes <span aria-hidden="true">&rarr;</span></h3>
                 <p class="text-sm text-gray-600 leading-relaxed">Cast the Elder Futhark: one rune, the three Norns, or a five-rune cross, read through the medieval rune poems.</p>
             </a>
+            <a href="<?= url('/geomancy.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
+                <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">European oracle</p>
+                <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Geomancy <span aria-hidden="true">&rarr;</span></h3>
+                <p class="text-sm text-gray-600 leading-relaxed">Ask a question, mark the sand, and let the Judge answer: the old European art of sixteen figures.</p>
+            </a>
             <a href="<?= url('/geometry.php') ?>" class="group block bg-white rounded-xl border border-gray-200 p-5 hover:border-brand-400 hover:shadow-md transition">
                 <p class="text-xs font-semibold uppercase tracking-widest text-brand-600 mb-1">Shape and pattern</p>
                 <h3 class="text-lg font-bold text-gray-900 group-hover:text-brand-700 mb-1">Sacred Geometry <span aria-hidden="true">&rarr;</span></h3>

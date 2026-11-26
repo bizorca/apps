@@ -301,3 +301,19 @@ measured accuracy in `docs/MOON.md`, text in `includes/meanings/mn-*.php`, sourc
 - Tables `as_moon_home`, `as_moon_journal` (migration 008). Signed-out saves go to
   `as_pending_moon`, claimed by `claimPendingMoon()` in auth-return.php.
 - Dashboard partial: `templates/moon-today-card.php` (both dashboard layouts).
+
+## Geomancy (added 2026-11-25)
+
+Western geomancy after Agrippa, "Of Geomancy" (Turner 1655); same rules as the
+other modalities. Engine `includes/geomancy.php` (`as_gm_*`, figures as 4-bit
+ints, head = bit 8, set bit = one point), text in `includes/meanings/gm-*.php`,
+method in `docs/GEOMANCY.md`, sources in `docs/SOURCES-geomancy.md`,
+`php bin/test-geomancy.php`. Page helpers `includes/geomancy-pages.php`.
+- Pages: `geomancy.php` (question, topic house, random or mark-the-sand; GET
+  `?cast=1` 303s to the reading with `&new=1` for the sand animation),
+  `geomancy-reading.php?m=DA3F&h=7&how=random&q=` (four Mothers as hex digits;
+  shield SVG, house chart, perfection, Witnesses, Reconciler, company, Way of
+  the Point; `?id=` saved, POST saves), `geomancy-figures.php`,
+  `geomancy-figure.php?f=<slug>`, `geomancy-history.php` (Judge frequency, journal).
+- Table `as_geomancy_readings` (migration 012). Signed-out save goes to
+  `as_pending_geomancy`, claimed by `claimPendingGeomancy()` in auth-return.php.
