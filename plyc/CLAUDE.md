@@ -60,3 +60,11 @@ The Rear Commodore's private event desk for the Port Ludlow Yacht Club, built 20
 
 ## Local dev
 From the repo root, run `php -S 127.0.0.1:8080 dev-router.php`, then open `/plyc/`. You need an admin account in the local `users` table.
+
+## iPhone home screen (2026-12-04)
+- **Not a native app.** Jassen adds Helm to his iPhone home screen from Safari. `layout.php` carries the Apple web-app meta tags and `apple-touch-icon` (`assets/icon-180.png`). `assets/manifest.json` has `scope` `/`, so the shared login page stays inside the app instead of opening Safari.
+- **Stay signed in:**
+  - The shared session cookie ends when the app closes, and the server drops idle sessions after 24 minutes.
+  - To get around that, `ph_admin()` issues a 180-day `plyc_helm_remember` cookie: scoped to `/plyc/`, HttpOnly, stored hashed in `ph_remember`, and only for admins.
+  - With no session, a valid cookie starts one.
+  - Settings → "Sign out of Helm everywhere" deletes them.

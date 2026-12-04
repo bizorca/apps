@@ -1,9 +1,47 @@
 <?php
 declare(strict_types=1);
 
+const PH_REMEMBER_COOKIE = 'plyc_helm_remember';
+const PH_REMEMBER_DAYS   = 180;
+
+/**
+ * Admin gate for every page. A signed-in admin also gets a long-lived
+ * "remember" cookie scoped to /plyc, so the iPhone home-screen app survives the
+ * shared session's 24-minute server timeout. With no session, a valid remember
+ * cookie signs the admin back in. Settings → "Sign out of Helm everywhere" clears them.
+ */
 function ph_admin(): array
 {
-    return tl_require_admin();
+    $user = tl_user();
+    if (!$user && !empty($_COOKIE[PH_REMEMBER_COOKIE]) && is_string($_COOKIE[PH_REMEMBER_COOKIE])) {
+        $st = tl_db()->prepare('SELECT r.user_id FROM ph_remember r JOIN users u ON u.id = r.user_id
+                                WHERE r.token_hash = ? AND r.expires_at > NOW() AND u.is_admin = 1');
+        $st->execute([hash('sha256', $_COOKIE[PH_REMEMBER_COOKIE])]);
+        if ($uid = $st->fetchColumn()) {
+            tl_start_session_for((int) $uid);
+            $user = tl_user();
+        }
+    }
+    $user = tl_require_admin();
+    if (empty($_COOKIE[PH_REMEMBER_COOKIE]) && !headers_sent()) {
+        $raw = bin2hex(random_bytes(32));
+        tl_db()->prepare('INSERT INTO ph_remember (token_hash, user_id, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL ' . PH_REMEMBER_DAYS . ' DAY))')
+            ->execute([hash('sha256', $raw), (int) $user['id']]);
+        setcookie(PH_REMEMBER_COOKIE, $raw, [
+            'expires'  => time() + PH_REMEMBER_DAYS * 86400,
+            'path'     => PH_BASE . '/',
+            'secure'   => (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') || (($_SERVER['HTTPS'] ?? '') !== '' && ($_SERVER['HTTPS'] ?? '') !== 'off'),
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+    }
+    return $user;
+}
+
+function ph_forget_everywhere(int $userId): void
+{
+    tl_db()->prepare('DELETE FROM ph_remember WHERE user_id = ?')->execute([$userId]);
+    setcookie(PH_REMEMBER_COOKIE, '', ['expires' => time() - 3600, 'path' => PH_BASE . '/']);
 }
 
 function h(?string $s): string

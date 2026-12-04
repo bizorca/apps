@@ -24,8 +24,16 @@ function ph_head(string $title, string $active = ''): void
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PLYC Helm">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1b3a63">
+<link rel="apple-touch-icon" href="<?= ph_url('assets/icon-180.png') ?>">
+<link rel="icon" type="image/png" sizes="192x192" href="<?= ph_url('assets/icon-192.png') ?>">
+<link rel="manifest" href="<?= ph_url('assets/manifest.json') ?>">
 <title><?= h($title) ?> · PLYC Helm</title>
 <link rel="stylesheet" href="<?= h($css) ?>">
 <script src="<?= h($js) ?>" defer></script>

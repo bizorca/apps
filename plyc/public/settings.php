@@ -1,6 +1,6 @@
 <?php
 require __DIR__ . '/_bootstrap.php';
-ph_admin();
+$me = ph_admin();
 $db = ph_db();
 
 if (ph_post()) {
@@ -24,6 +24,10 @@ if (ph_post()) {
             $st->execute([trim((string) $t['label']), (int) $t['days_before'], in_array($t['applies'], ['all', 'big', 'private'], true) ? $t['applies'] : 'all', (int) $t['sort'], (int) $id]);
         }
         ph_flash('Master checklist saved. Existing events keep their own lists.');
+    } elseif ($act === 'forget') {
+        ph_forget_everywhere((int) $me['id']);
+        tl_logout();
+        ph_redirect('/account/login.php?next=' . rawurlencode(PH_BASE . '/index.php'));
     } elseif ($act === 'tpl_del') {
         $db->prepare('UPDATE ph_checklist_template SET active = 0 WHERE id = ?')->execute([(int) $_POST['id']]);
     }
@@ -56,6 +60,12 @@ ph_head('Settings', 'settings.php');
     <form method="post"><?= tl_csrf_field() ?><input type="hidden" name="act" value="ics"><button class="btn sm"<?= $token ? ' data-confirm="Make a new link? The old one stops working."' : '' ?>><?= $token ? 'Reset the link' : 'Make a link' ?></button></form>
   </section>
 </div>
+
+<section class="card" style="margin-top:16px">
+  <h2>On your iPhone home screen</h2>
+  <p class="small">In Safari, open <b>tools.bizorca.com/plyc</b>, sign in, tap the Share button, then <b>Add to Home Screen</b>. Helm opens full screen with its own icon and keeps you signed in for <?= PH_REMEMBER_DAYS ?> days on that phone.</p>
+  <form method="post"><?= tl_csrf_field() ?><input type="hidden" name="act" value="forget"><button class="btn ghost sm" data-confirm="Sign out of Helm on every device, including the home-screen app?">Sign out of Helm everywhere</button></form>
+</section>
 
 <form method="post" class="card" style="margin-top:16px"><?= tl_csrf_field() ?><input type="hidden" name="act" value="tpl_save">
   <h2>Master checklist</h2>
