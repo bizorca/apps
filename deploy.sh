@@ -45,6 +45,7 @@ TOOLS=(
   numbrella
   pod
   anglerfish
+  plyc        # private (admin-only), no landing card
 )
 
 # Directories in the server web root that belong to something else and must
