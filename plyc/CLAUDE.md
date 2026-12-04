@@ -16,13 +16,14 @@ The Rear Commodore's private event desk for the Port Ludlow Yacht Club, built 20
   - Private events, meetings, and training are always smaller.
   - A manual choice (`size_manual`) wins.
   - Members asked for about one big event a month, so the dashboard, calendar, and trends flag months with more.
-- **Mary Beth sends the member communications** about Wreck Room events. The main draft goes to her. Liz's draft (outside publicity) is optional.
+- **Mary Beth sends every Wreck Room communication** (her email, 2026-12-04): event and meeting announcements, volunteer needs, and closures. The announcement draft and the volunteer-call draft both go to her; the volunteer call lists the on-call people for her to use. Liz handles club communications, not the Wreck Room, so there is no Liz draft.
+- **Mary Beth prefers a call or text** about any event with a problem. Her phone lives in `ph_people.phone` (never in the repo); the event page shows Call and Text buttons when staffing has issues.
 - **Supervisor write-up:** only the attendee count and the names of the volunteers. No paragraph about how the night went.
 - **Corey's staffing rules of thumb** (setting `open_threshold`, default 10):
   - 10 registered → try to stay open.
-  - Closing is a last resort, decided with Peggy, and the Rear Commodore's call.
+  - Closing is the last resort, decided by the Rear Commodore, Peggy, and Mary Beth together (Mary Beth, 2026-12-04; this replaces Corey's "your call").
   - Never open without someone who knows the whole operation (`ph_people.knows_operation`).
-  - The on-call list (`on_call`, `on_call_roles`) gets a BCC draft when slots are short.
+  - The on-call list (`on_call`, `on_call_roles`) goes to Mary Beth inside the volunteer-call draft when slots are short.
 - **Per-event checklist:** copied from `ph_checklist_template` when an event is created.
   - Due dates are counted back from the event date and shift when the date moves.
   - `item_key` items move the pipeline forward: host → info_needed, sent_mb, on_calendar, closed.

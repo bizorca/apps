@@ -56,7 +56,7 @@ ph_head('Dashboard', 'index.php');
       <ul class="plain"><?php foreach ($a['staff'] as $s): ?>
         <li><?= ph_event_link($s['event']) ?><ul class="issues"><?php foreach ($s['issues'] as $i): ?><li><?= h($i) ?></li><?php endforeach; ?></ul></li>
       <?php endforeach; ?></ul>
-      <p class="small muted">Corey's rule of thumb: 10 registered means try to stay open. Closing is a last resort, decided with Peggy, and your call.</p>
+      <p class="small muted">Rule of thumb: 10 registered means try to stay open. Closing is the last resort, decided by you, Peggy, and Mary Beth together. Mary Beth sends volunteer calls and closure notices, and would rather get a call or text about a problem night.</p>
     </section>
     <?php endif; ?>
 

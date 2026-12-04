@@ -212,7 +212,11 @@ ph_head($e['name'], 'events.php');
         <div class="full"><label for="sn">Staffing notes and decisions (stay open, close, who stepped in)</label><textarea id="sn" name="staffing_note" rows="2"><?= h($e['staffing_note']) ?></textarea></div>
         <div><button class="btn sm">Save</button></div>
       </form>
-      <p class="small muted">Rule of thumb from Corey: 10 registered, try to stay open. Ask Peggy to check whether registrants can step up, or use the on-call list. Closing is the last resort and your call.</p>
+      <?php $mb = ph_contact('Mary'); $mbPhone = $mb ? trim((string) $mb['phone']) : ''; ?>
+      <?php if (!$staff['ok'] && $mbPhone !== ''): $tel = preg_replace('/[^0-9+]/', '', $mbPhone); ?>
+        <p class="row gap noprint" style="margin-top:10px"><a class="btn sm" href="tel:<?= h($tel) ?>">Call Mary Beth</a><a class="btn ghost sm" href="sms:<?= h($tel) ?>">Text Mary Beth</a><span class="small muted"><?= h($mbPhone) ?></span></p>
+      <?php endif; ?>
+      <p class="small muted">Rule of thumb: 10 registered, try to stay open. Ask Peggy to check whether registrants can step up, and ask Mary Beth to send the volunteer call. Closing is the last resort, decided by you, Peggy, and Mary Beth together.</p>
     </section>
 
     <section class="card">

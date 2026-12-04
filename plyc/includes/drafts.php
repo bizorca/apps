@@ -4,21 +4,23 @@ declare(strict_types=1);
 /*
  * Email drafts. Helm never sends mail (Jassen's rule, 2026-12-04): he copies
  * each draft into Gmail from jassen.bowman@gmail.com, or opens it there with
- * the prefilled compose link. Mary Beth sends the member communications about
- * Wreck Room events, so the main announcement goes through her.
+ * the prefilled compose link. Mary Beth sends every Wreck Room communication:
+ * event and meeting announcements, volunteer needs, and closures (her email,
+ * 2026-12-04). Liz handles club communications, not the Wreck Room, so Helm
+ * has no Liz draft. Mary Beth would rather get a call or text about any event
+ * with a problem, so the staffing card shows her number first.
  */
 
 const PH_DRAFT_KINDS = [
-    'mb'         => 'Mary Beth: calendar and member announcement',
+    'mb'         => 'Mary Beth: calendar and event announcement',
     'peggy_reg'  => 'Peggy: set up registration',
     'host'       => 'Host: planning details and headcount',
     'geoff'      => 'Geoff: bar special and bartenders',
-    'oncall'     => 'On-call list: volunteers needed',
+    'oncall'     => 'Mary Beth: volunteer call (on-call list)',
     'peggy_low'  => 'Peggy: low registration or staffing',
     'supervisor' => 'Supervisor: the write-up after the event',
     'paul'       => 'Paul: reimbursements',
     'thanks'     => 'Thank-you to hosts and volunteers',
-    'liz'        => 'Liz: outside publicity (optional)',
 ];
 
 function ph_addr(?array $p, string $fallback): string
@@ -124,23 +126,23 @@ function ph_draft(string $kind, array $e): array
                     $list[] = trim($p['email']) !== '' ? $p['email'] : $p['name'] . ' (no email)';
                 }
             }
-            $d['to'] = ph_setting('from_email', 'jassen.bowman@gmail.com');
-            $d['bcc'] = implode(', ', $list) ?: '(nobody on the on-call list yet: add people in People)';
-            $d['subject'] = 'Can you help at the Wreck Room ' . ph_date($e['event_date'], 'l') . '?';
+            $d['to'] = ph_addr(ph_contact('Mary'), 'Mary Beth Butkovic');
+            $d['subject'] = 'Volunteers needed: ' . $e['name'] . ', ' . $date;
             $need = implode("\n", array_map(fn($r, $n) => "- $n " . strtolower(PH_ROLES[$r] ?? $r) . ($n > 1 ? 's' : ''), array_keys($short), $short));
-            $d['body'] = "Hi everyone,\n\nYou're on my short list of people I can ask at the last minute, and I'm asking. "
-                . $e['name'] . " is $date, " . ph_time12($e['start_time']) . " to " . ph_time12($e['end_time']) . ", and we're still short:\n\n$need\n\n"
-                . "If you can take a spot, just reply and tell me which one. Thank you!\n\n$sig";
+            $d['body'] = "Hi Mary Beth,\n\nCould you send out a volunteer call for " . $e['name'] . " ($date, " . ph_time12($e['start_time']) . " to " . ph_time12($e['end_time']) . ")? We're still short:\n\n$need\n\n"
+                . ($list ? "These folks have said they're OK being asked at the last minute:\n\n" . implode("\n", $list) . "\n\n" : '')
+                . "Thanks,\n$sig";
             break;
 
         case 'peggy_low':
             $d['to'] = ph_addr(ph_contact('Peggy'), 'Peggy Kulm');
+            $d['cc'] = ph_addr(ph_contact('Mary'), 'Mary Beth Butkovic');
             $d['subject'] = 'Staffing for ' . $e['name'] . ', ' . $date;
-            $d['body'] = "Hi Peggy,\n\nChecking in on " . $e['name'] . " ($date). "
+            $d['body'] = "Hi Peggy and Mary Beth,\n\nChecking in on " . $e['name'] . " ($date). "
                 . ($e['registered'] !== null ? 'We have ' . $e['registered'] . ' registered. ' : '')
                 . ($staff['issues'] ? "Here's where it stands:\n\n- " . implode("\n- ", $staff['issues']) . "\n\n" : '')
                 . "I'd rather stay open if we can. Could you check with a few of the people who registered to see whether anyone can step in to help? "
-                . "If it doesn't come together, let's talk and decide together whether to close the night.\n\nThanks,\n$sig";
+                . "If it doesn't come together, let's all three of us talk before anything about closing is decided. Closing stays the last resort.\n\nThanks,\n$sig";
             break;
 
         case 'supervisor':
@@ -180,12 +182,6 @@ function ph_draft(string $kind, array $e): array
                 . "\n\nThe Wreck Room runs on volunteers, and you showed up. I appreciate it.\n\n$sig";
             break;
 
-        case 'liz':
-            $d['to'] = ph_addr(ph_contact('Liz'), 'Liz Healy');
-            $d['subject'] = 'Outside publicity: ' . $e['name'] . ', ' . $date;
-            $d['body'] = "Hi Liz,\n\nIf there's room on the bulletin boards or in The Voice, this one's open to guests:\n\n" . ph_event_lines($e)
-                . (trim((string) $e['blurb']) !== '' ? "\n\n" . trim($e['blurb']) : '') . "\n\nMary Beth is sending the member announcement.\n\nThanks,\n$sig";
-            break;
     }
     return $d;
 }

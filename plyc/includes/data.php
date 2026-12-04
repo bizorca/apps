@@ -235,8 +235,8 @@ function ph_volunteers(int $eventId): array
 
 /**
  * Corey's rules of thumb (2026-12-04): with 10 or more registered, try to stay
- * open; closing is a last resort, decided with Peggy, and the Rear Commodore's
- * call. Never open without someone there who understands the whole operation.
+ * open. Closing is the last resort, decided by the Rear Commodore, Peggy, and
+ * Mary Beth together (Mary Beth, 2026-12-04). Never open without someone there who understands the whole operation.
  */
 function ph_staffing(array $e, ?array $vols = null): array
 {
@@ -266,7 +266,7 @@ function ph_staffing(array $e, ?array $vols = null): array
         $issues[] = 'Nobody marked as knowing the whole operation';
     }
     if ($reg !== null && $reg < $threshold && in_array($e['type'], ['club', 'training'], true)) {
-        $issues[] = "Only $reg registered (rule of thumb: $threshold to stay open). Talk with Peggy; it's your call";
+        $issues[] = "Only $reg registered (rule of thumb: $threshold to stay open). Talk with Peggy and Mary Beth";
     }
     return ['need' => $need, 'have' => $have, 'short' => $short, 'knows' => $knows, 'issues' => $issues, 'ok' => !$issues];
 }
