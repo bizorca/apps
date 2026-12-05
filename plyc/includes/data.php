@@ -111,7 +111,8 @@ function ph_save_event(array $in, ?int $id = null): int
     $db->prepare('INSERT INTO ph_events (' . implode(', ', $cols) . ') VALUES (' . implode(', ', array_fill(0, count($cols), '?')) . ')')
        ->execute($vals);
     $newId = (int) $db->lastInsertId();
-    if (($e['type'] ?? 'club') !== 'closed') {
+    // Meetings get no event checklist: no host, food, bar, or staffing to line up.
+    if (!in_array($e['type'] ?? 'club', ['closed', 'meeting'], true)) {
         ph_build_checklist($newId);
     }
     return $newId;
@@ -152,7 +153,7 @@ function ph_auto_done(string $key, array $e): bool
     $stage = array_search($e['status'] ?? 'host_needed', array_keys(PH_STATUSES), true);
     return match ($key) {
         'reserved' => true,
-        'host'     => trim((string) $e['hosts']) !== '' || ($e['type'] ?? '') === 'private',
+        'host'     => trim((string) $e['hosts']) !== '' || ($e['type'] ?? '') === 'private' || ($stage !== false && $stage >= 1),
         'size'     => true,   // set automatically; change it on the event if the rule got it wrong
         'info'     => $stage !== false && $stage >= 2,
         'sent_mb'  => $stage !== false && $stage >= 2 && ($e['status'] ?? '') !== 'private',

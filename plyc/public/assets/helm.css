@@ -119,3 +119,20 @@ svg g:hover .c1, svg g:hover .c2 { opacity: .8; }
 .printable { background: #fff; color: #111; padding: 28px; border-radius: 8px; border: 1px solid var(--line); }
 .printable h1, .printable h2 { color: #111; }
 @media print { .top, .foot, .noprint { display: none !important; } body { background: #fff; } .printable { border: 0; padding: 0; } }
+/* To Do */
+.todo-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.todo-grid > div { display: grid; gap: 16px; min-width: 0; }
+@media (max-width: 860px) { .todo-grid { grid-template-columns: minmax(0, 1fr); } }
+.todo-b.late-b { border-color: var(--red); }
+.chip.src { background: transparent; border: 1px solid var(--line); color: var(--ink2); font-size: 11px; margin-left: 4px; }
+.box-spacer { width: 22px; flex: 0 0 22px; }
+.check .due .late { color: var(--red); font-weight: 600; }
+.check .due { text-align: right; }
+details.mini { margin-top: 4px; } details.mini summary { font-weight: 400; color: var(--c1); }
+details.mini form { margin-top: 4px; justify-content: flex-end; }
+@media (max-width: 600px) {
+  .todo-b .check li { flex-wrap: wrap; }
+  .todo-b .check .lbl { flex: 1 1 calc(100% - 32px); }
+  .todo-b .check .due { flex-basis: 100%; text-align: left; padding-left: 32px; margin-top: -4px; }
+  details.mini form { justify-content: flex-start; }
+}

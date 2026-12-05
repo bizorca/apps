@@ -24,7 +24,7 @@ The Rear Commodore's private event desk for the Port Ludlow Yacht Club, built 20
   - Closing is the last resort, decided by the Rear Commodore, Peggy, and Mary Beth together (Mary Beth, 2026-12-04; this replaces Corey's "your call").
   - Never open without someone who knows the whole operation (`ph_people.knows_operation`).
   - The on-call list (`on_call`, `on_call_roles`) goes to Mary Beth inside the volunteer-call draft when slots are short.
-- **Per-event checklist:** copied from `ph_checklist_template` when an event is created.
+- **Per-event checklist:** copied from `ph_checklist_template` when an event is created. Meetings get none (2026-12-04). An event past Host needed counts its host item as done.
   - Due dates are counted back from the event date and shift when the date moves.
   - `item_key` items move the pipeline forward: host → info_needed, sent_mb, on_calendar, closed.
   - Big- and private-only items are added or removed when the size or type changes (`ph_sync_checklist_extras`).
@@ -35,6 +35,7 @@ The Rear Commodore's private event desk for the Port Ludlow Yacht Club, built 20
 ## Layout
 - **`public/`** (one page per file, POST then redirect, CSRF on every form):
   - `index.php`: dashboard.
+  - `todo.php`: To Do (2026-12-04). One list of everything Jassen must do, in buckets (overdue, today, 7 days, 30 days, later): his own tasks (`ph_todos`, migration 003), event checklist items due within 14 days, this and next month's duties, the Jib Sheet deadline, the board report two days before the next board meeting, board action items owned by him (owner blank, Me, Jassen, or RC), unsent reimbursements, and close-outs. Ticking an item ticks it at its source. A side column lists things to keep an eye on (his watch items, staffing gaps, host or info needed, crowded big-event months, unpaid reimbursements, open upkeep).
   - `calendar.php`.
   - `events.php`.
   - `event.php`: checklist, staffing, details, close-out, reimbursements, drafts.

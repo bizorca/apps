@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 const PH_NAV = [
     'index.php'    => 'Dashboard',
+    'todo.php'     => 'To Do',
     'calendar.php' => 'Calendar',
     'events.php'   => 'Events',
     'people.php'   => 'People',
